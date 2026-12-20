@@ -47,7 +47,18 @@ export function initDB(): Promise<void> {
   return initPromise;
 }
 
+const SCHEMA_VERSION = "2026-12-20-1";
+
 async function runInitDB() {
+  // Fast path: if the schema was already prepared by this version of the app,
+  // one tiny query is enough. Bump SCHEMA_VERSION when adding tables/columns.
+  try {
+    const r = await pool.query(`SELECT value FROM app_meta WHERE key = 'schema_version'`);
+    if (r.rows[0]?.value === SCHEMA_VERSION) return;
+  } catch {
+    // app_meta doesn't exist yet -> run the full setup below
+  }
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS visitors (
       id SERIAL PRIMARY KEY,
@@ -177,4 +188,11 @@ async function runInitDB() {
       [k, v],
     );
   }
+
+  await pool.query(`CREATE TABLE IF NOT EXISTS app_meta (key VARCHAR(100) PRIMARY KEY, value TEXT)`);
+  await pool.query(
+    `INSERT INTO app_meta (key, value) VALUES ('schema_version', $1)
+     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`,
+    [SCHEMA_VERSION],
+  );
 }

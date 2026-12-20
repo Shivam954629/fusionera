@@ -840,7 +840,7 @@ export default function AdminDashboard() {
 
     fetchData(controller.signal);
     fetchNewsletter();
-    const interval = setInterval(fetchData, 30000);
+    const interval = setInterval(() => { if (!document.hidden) fetchData(); }, 60000);
     const handleNewVisitor = () => fetchData();
     window.addEventListener("visitor-registered", handleNewVisitor);
     const handleStorage = (e: StorageEvent) => {

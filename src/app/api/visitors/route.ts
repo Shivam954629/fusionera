@@ -146,7 +146,7 @@ export async function GET(req: NextRequest) {
   try {
     await initDB();
     const result = await pool.query(
-      `SELECT * FROM visitors ORDER BY created_at DESC`,
+      `SELECT id, registration_no, registration_complete, full_name, company_name, company, phone_number, email, city, business_type, is_blocked, created_at FROM visitors ORDER BY created_at DESC`,
     );
     return NextResponse.json({ visitors: result.rows });
   } catch (err) {

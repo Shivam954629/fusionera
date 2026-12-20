@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
         pool.query(`SELECT COUNT(*) as today FROM visitors WHERE DATE(created_at)=CURRENT_DATE`),
         pool.query(`SELECT city, COUNT(*) as count FROM visitors WHERE city IS NOT NULL AND city != '' GROUP BY city ORDER BY count DESC LIMIT 5`),
         pool.query(`SELECT business_type, COUNT(*) as count FROM visitors WHERE business_type IS NOT NULL GROUP BY business_type ORDER BY count DESC`),
-        pool.query(`SELECT * FROM visitors ORDER BY created_at DESC LIMIT 5`),
+        pool.query(`SELECT id, registration_no, registration_complete, full_name, company_name, company, phone_number, email, city, business_type, is_blocked, created_at FROM visitors ORDER BY created_at DESC LIMIT 5`),
         // Day-wise gate entries for each event day
         pool.query(`
           SELECT DATE(entered_at AT TIME ZONE 'Asia/Kolkata') as day, COUNT(*) as count
