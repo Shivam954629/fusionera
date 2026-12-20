@@ -21,6 +21,11 @@ export const pool =
   globalForPg.pool ??
   new Pool({
     connectionString,
+    // Serverless: every instance gets its own pool, so keep it small and drop
+    // idle connections quickly or the database pooler runs out of slots.
+    max: process.env.NODE_ENV === "production" ? 3 : 10,
+    idleTimeoutMillis: 10_000,
+    connectionTimeoutMillis: 10_000,
     ssl: isLocalConnection
       ? undefined
       : { rejectUnauthorized: false, checkServerIdentity: () => undefined },
