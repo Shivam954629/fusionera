@@ -89,6 +89,19 @@ async function runInitDB() {
     );
   `);
 
+  // Admin password reset (email link) support
+  await pool.query(`ALTER TABLE admins ADD COLUMN IF NOT EXISTS email VARCHAR(255)`).catch(() => {});
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS admin_reset_tokens (
+      id SERIAL PRIMARY KEY,
+      admin_id INTEGER NOT NULL,
+      token_hash VARCHAR(64) NOT NULL,
+      expires_at TIMESTAMPTZ NOT NULL,
+      used BOOLEAN DEFAULT FALSE,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+
   // Expand phone_number column if it was created with VARCHAR(20)
   await pool.query(`ALTER TABLE visitors ALTER COLUMN phone_number TYPE VARCHAR(255);`).catch(() => {});
   // Expand otps phone_number too (used as email key for international visitors)

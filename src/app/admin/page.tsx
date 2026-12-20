@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -109,6 +110,16 @@ export default function AdminLoginPage() {
                   )}
                 </button>
               </div>
+            </div>
+
+            <div className="text-right -mt-1">
+              <Link
+                href="/admin/forgot-password"
+                className="text-xs font-medium hover:underline"
+                style={{ color: "#1a1464" }}
+              >
+                Forgot password?
+              </Link>
             </div>
 
             {status === "error" && (
