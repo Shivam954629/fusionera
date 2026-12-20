@@ -1,14 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool, initDB } from "@/lib/db";
 import { sendEmail, emailHeader, emailFooter } from "@/lib/email";
+import { rateLimit, clientIp, TOO_MANY } from "@/lib/rateLimit";
+import { setRegSession } from "@/lib/regSession";
+import crypto from "node:crypto";
 
 function generateOTP(): string {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  return crypto.randomInt(100000, 1000000).toString();
 }
 
 export async function POST(req: NextRequest) {
   try {
     await initDB();
+    if (!(await rateLimit(`otp-send-ip:${clientIp(req)}`, 15, 3600)))
+      return NextResponse.json(TOO_MANY, { status: 429 });
     const { phone, email, visitorType } = await req.json();
 
     // ── INTERNATIONAL: email OTP (unchanged) ────────────────────────
@@ -17,6 +22,9 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "Email address is required." }, { status: 400 });
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
         return NextResponse.json({ error: "Invalid email address." }, { status: 400 });
+
+      if (!(await rateLimit(`otp-send-email:${String(email).toLowerCase()}`, 3, 600)))
+        return NextResponse.json(TOO_MANY, { status: 429 });
 
       const otp = generateOTP();
       const expiresAt = new Date(Date.now() + 10 * 60 * 1000);
@@ -62,12 +70,8 @@ export async function POST(req: NextRequest) {
       [cleanPhone],
     );
     if (complete.rows.length > 0) {
-      return NextResponse.json({
-        success: true,
-        alreadyRegistered: true,
-        regNo: complete.rows[0].registration_no,
-        qrCode: complete.rows[0].qr_code || null,
-      });
+      // Phone ownership is not verified here, so never return the pass/QR.
+      return NextResponse.json({ success: true, alreadyRegistered: true });
     }
 
     // In-progress registration — resume
@@ -76,11 +80,13 @@ export async function POST(req: NextRequest) {
       [cleanPhone],
     );
     if (inProgress.rows.length > 0) {
-      return NextResponse.json({
+      const resumeRes = NextResponse.json({
         success: true,
         visitorId: inProgress.rows[0].id,
         resuming: true,
       });
+      setRegSession(resumeRes, inProgress.rows[0].id);
+      return resumeRes;
     }
 
     // New visitor — create record
@@ -88,14 +94,15 @@ export async function POST(req: NextRequest) {
       `INSERT INTO visitors (phone_number, otp_verified, full_name) VALUES ($1, TRUE, '') RETURNING id`,
       [cleanPhone],
     );
-    return NextResponse.json({
+    const newRes = NextResponse.json({
       success: true,
       visitorId: newVisitor.rows[0].id,
       isNew: true,
     });
+    setRegSession(newRes, newVisitor.rows[0].id);
+    return newRes;
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Server error.";
-    console.error("OTP send error:", msg);
-    return NextResponse.json({ error: msg }, { status: 500 });
+    console.error("OTP send error:", err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: "Could not send OTP. Please try again." }, { status: 500 });
   }
 }

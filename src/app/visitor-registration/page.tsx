@@ -330,16 +330,9 @@ export default function VisitorRegistrationPage() {
       // ── INDIAN: no OTP — go directly based on server response ──
       if (visitorType === "indian") {
         if (data.alreadyRegistered) {
-          sessionStorage.setItem("visitor_badge", JSON.stringify({
-            regNo: data.regNo || "",
-            qrCode: data.qrCode || "",
-            firstName: formData.first_name,
-            lastName: formData.last_name,
-            company: formData.company,
-            city: formData.city,
-            state: formData.state,
-          }));
-          router.push("/thank-you?type=visitor");
+          setError(
+            "This mobile number is already registered. Please use Visitor Login with your Registration No. and password (sent at registration), or contact support.",
+          );
         } else {
           // New or resuming — skip OTP, go straight to form
           setVisitorId(data.visitorId);

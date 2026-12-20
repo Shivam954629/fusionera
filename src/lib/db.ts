@@ -31,7 +31,18 @@ if (process.env.NODE_ENV !== "production") {
   globalForPg.poolConnectionString = connectionString;
 }
 
-export async function initDB() {
+let initPromise: Promise<void> | null = null;
+export function initDB(): Promise<void> {
+  if (!initPromise) {
+    initPromise = runInitDB().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
+}
+
+async function runInitDB() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS visitors (
       id SERIAL PRIMARY KEY,

@@ -2,12 +2,19 @@ import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { rateLimit, clientIp, TOO_MANY } from "@/lib/rateLimit";
 
-const JWT_SECRET = process.env.JWT_SECRET || "fallback_secret_change_this";
+import { JWT_SECRET } from "@/lib/jwtSecret";
 
 export async function POST(req: NextRequest) {
   try {
+    if (!(await rateLimit(`visitor-login:${clientIp(req)}`, 10, 900)))
+      return NextResponse.json(TOO_MANY, { status: 429 });
     const { identifier, password } = await req.json();
+    if (typeof identifier !== "string" || typeof password !== "string")
+      return NextResponse.json({ error: "Invalid credentials." }, { status: 401 });
+    if (!(await rateLimit(`visitor-login-id:${identifier.toLowerCase()}`, 10, 900)))
+      return NextResponse.json(TOO_MANY, { status: 429 });
     if (!identifier || !password)
       return NextResponse.json(
         { error: "All fields are required." },

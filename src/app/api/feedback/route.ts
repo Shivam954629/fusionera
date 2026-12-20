@@ -3,7 +3,7 @@ import { pool } from "@/lib/db";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 
-const JWT_SECRET = process.env.JWT_SECRET || "fallback_secret_change_this";
+import { JWT_SECRET } from "@/lib/jwtSecret";
 
 async function verifyAdmin() {
   const cookieStore = await cookies();

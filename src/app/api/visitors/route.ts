@@ -3,8 +3,10 @@ import { pool, initDB } from "@/lib/db";
 import jwt from "jsonwebtoken";
 import { sendEmail, emailHeader, emailFooter } from "@/lib/email";
 import bcrypt from "bcryptjs";
+import crypto from "node:crypto";
+import { rateLimit, clientIp, TOO_MANY } from "@/lib/rateLimit";
 
-const JWT_SECRET = process.env.JWT_SECRET || "fallback_secret_change_this";
+import { JWT_SECRET } from "@/lib/jwtSecret";
 
 function verifyToken(req: NextRequest) {
   const token = req.cookies.get("admin_token")?.value;
@@ -20,12 +22,12 @@ function generatePassword(): string {
   const chars = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
   return Array.from(
     { length: 8 },
-    () => chars[Math.floor(Math.random() * chars.length)],
+    () => chars[crypto.randomInt(chars.length)],
   ).join("");
 }
 
 function generateRegNo(): string {
-  return `FE${new Date().getFullYear()}${Math.floor(10000 + Math.random() * 90000)}`;
+  return `FE${new Date().getFullYear()}${crypto.randomInt(10000, 100000)}`;
 }
 
 async function sendVisitorEmail(
@@ -102,6 +104,8 @@ async function sendAdminEmail(
 
 export async function POST(req: NextRequest) {
   try {
+    if (!(await rateLimit(`visitors-post:${clientIp(req)}`, 10, 3600)))
+      return NextResponse.json(TOO_MANY, { status: 429 });
     await initDB();
     const { fullName, phoneNumber, email } = await req.json();
     if (!fullName || !phoneNumber) {

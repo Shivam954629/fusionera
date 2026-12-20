@@ -3,16 +3,19 @@ import { pool } from "@/lib/db";
 import { sendEmail, emailHeader, emailFooter } from "@/lib/email";
 import bcrypt from "bcryptjs";
 import QRCode from "qrcode";
+import { ownsRegistration } from "@/lib/regSession";
+import { rateLimit, clientIp, TOO_MANY } from "@/lib/rateLimit";
+import crypto from "node:crypto";
 
 function generateRegNo(): string {
-  return `FE${new Date().getFullYear()}${Math.floor(10000 + Math.random() * 90000)}`;
+  return `FE${new Date().getFullYear()}${crypto.randomInt(10000, 100000)}`;
 }
 
 function generatePassword(): string {
   const chars = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
   return Array.from(
     { length: 8 },
-    () => chars[Math.floor(Math.random() * chars.length)],
+    () => chars[crypto.randomInt(chars.length)],
   ).join("");
 }
 
@@ -41,12 +44,16 @@ async function uploadBadgeToCloudinary(buffer: Buffer, regNo: string): Promise<s
 
 export async function POST(req: NextRequest) {
   try {
+    if (!(await rateLimit(`reg-submit:${clientIp(req)}`, 20, 3600)))
+      return NextResponse.json(TOO_MANY, { status: 429 });
     const { visitorId } = await req.json();
     if (!visitorId)
       return NextResponse.json(
         { error: "Visitor ID required." },
         { status: 400 },
       );
+    if (!ownsRegistration(req, visitorId))
+      return NextResponse.json({ error: "Session expired. Please restart registration." }, { status: 403 });
 
     const result = await pool.query(`SELECT * FROM visitors WHERE id=$1`, [
       visitorId,

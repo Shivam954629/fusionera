@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import bcrypt from "bcryptjs";
+import { rateLimit, clientIp, TOO_MANY } from "@/lib/rateLimit";
 
 async function initTable() {
   await pool.query(`
@@ -18,6 +19,8 @@ async function initTable() {
 
 export async function POST(req: NextRequest) {
   try {
+    if (!(await rateLimit(`exh-login:${clientIp(req)}`, 10, 900)))
+      return NextResponse.json(TOO_MANY, { status: 429 });
     await initTable();
     const { name, id, password } = await req.json();
 

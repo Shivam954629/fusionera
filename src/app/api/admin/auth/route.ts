@@ -2,14 +2,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { pool, initDB } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { rateLimit, clientIp, TOO_MANY } from "@/lib/rateLimit";
 
-const JWT_SECRET = process.env.JWT_SECRET || "fallback_secret_change_this";
+import { JWT_SECRET } from "@/lib/jwtSecret";
 
 export async function POST(req: NextRequest) {
   try {
     await initDB();
 
+    if (!(await rateLimit(`admin-login:${clientIp(req)}`, 8, 900)))
+      return NextResponse.json(TOO_MANY, { status: 429 });
+
     const { username, password } = await req.json();
+    if (typeof username !== "string" || typeof password !== "string")
+      return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
 
     // Check if admin exists; if not and env creds match, auto-create
     const adminRes = await pool.query(

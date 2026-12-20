@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@/lib/db";
+import { ownsRegistration } from "@/lib/regSession";
 
 export async function POST(req: NextRequest) {
   try {
     const { visitorId, step, data } = await req.json();
-    if (!visitorId || !step)
+    if (!visitorId || !step || !data || typeof data !== "object")
       return NextResponse.json({ error: "Missing fields." }, { status: 400 });
+    if (!ownsRegistration(req, visitorId))
+      return NextResponse.json({ error: "Session expired. Please restart registration." }, { status: 403 });
 
     const fieldMap: Record<number, string[]> = {
       1: [

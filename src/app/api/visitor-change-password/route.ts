@@ -1,10 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import bcrypt from "bcryptjs";
+import { rateLimit, clientIp, TOO_MANY } from "@/lib/rateLimit";
 
 export async function POST(req: NextRequest) {
   try {
+    if (!(await rateLimit(`chpw:${clientIp(req)}`, 8, 900)))
+      return NextResponse.json(TOO_MANY, { status: 429 });
     const { identifier, oldPassword, newPassword } = await req.json();
+    if (typeof identifier === "string" && !(await rateLimit(`chpw-id:${identifier.toLowerCase()}`, 8, 900)))
+      return NextResponse.json(TOO_MANY, { status: 429 });
+    if (typeof newPassword === "string" && newPassword.length < 8)
+      return NextResponse.json({ error: "New password must be at least 8 characters." }, { status: 400 });
     if (!identifier || !oldPassword || !newPassword)
       return NextResponse.json(
         { error: "All fields are required." },

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import jwt from "jsonwebtoken";
 
-const JWT_SECRET = process.env.JWT_SECRET || "fallback_secret_change_this";
+import { JWT_SECRET } from "@/lib/jwtSecret";
 
 function verifyToken(req: NextRequest) {
   const token = req.cookies.get("admin_token")?.value;
