@@ -795,6 +795,40 @@ export default function AdminDashboard() {
     }
   };
 
+  // Generic "⬆ Upload" button used by Site Settings logo and Site Content image
+  const [miscUpload, setMiscUpload] = useState<{ key: string; state: "uploading" | "done" } | null>(null);
+  const renderUploadButton = (key: string, onUrl: (url: string) => void) => {
+    const uploading = miscUpload?.key === key && miscUpload.state === "uploading";
+    const done = miscUpload?.key === key && miscUpload.state === "done";
+    return (
+      <label
+        className={`flex-shrink-0 px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer transition border ${uploading ? "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed" : done ? "bg-green-50 text-green-700 border-green-300" : "bg-[#f0f4f8] text-[#1a1464] border-[#1a1464]/20 hover:bg-[#eaecf5]"}`}
+        title="Upload image to Cloudinary"
+      >
+        {uploading ? "Uploading..." : done ? "✅ Uploaded" : "⬆ Upload"}
+        <input
+          type="file"
+          accept="image/*"
+          className="hidden"
+          disabled={uploading}
+          onChange={async (e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (!f) return;
+            setMiscUpload({ key, state: "uploading" });
+            try {
+              onUrl(await uploadToCloudinary(f, "image"));
+              setMiscUpload({ key, state: "done" });
+            } catch (err: unknown) {
+              setMiscUpload(null);
+              alert(err instanceof Error ? err.message : "Upload failed");
+            }
+          }}
+        />
+      </label>
+    );
+  };
+
   const handleBrandLogoUpload = async (file: File) => {
     setBrandUploading(true);
     setBrandUploaded(false);
@@ -2547,7 +2581,13 @@ export default function AdminDashboard() {
                   </div>
                   <div>
                     <label className="block text-xs font-semibold mb-1 text-gray-600">Image URL</label>
-                    <input value={contentForm.image_url} onChange={(e) => setContentForm((f) => ({ ...f, image_url: e.target.value }))} className="w-full px-4 py-2.5 rounded-xl text-sm bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1a1464]" placeholder="https://..." />
+                    <div className="flex gap-2">
+                      <input value={contentForm.image_url} onChange={(e) => setContentForm((f) => ({ ...f, image_url: e.target.value }))} className="flex-1 px-4 py-2.5 rounded-xl text-sm bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1a1464]" placeholder="Paste URL or upload image..." />
+                      {renderUploadButton("content-image", (url) => setContentForm((f) => ({ ...f, image_url: url })))}
+                    </div>
+                    {contentForm.image_url && (
+                      <img src={contentForm.image_url} alt="preview" className="mt-2 h-12 object-contain rounded" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                    )}
                   </div>
                 </div>
                 <div className="mt-3">
@@ -2713,12 +2753,15 @@ export default function AdminDashboard() {
                   <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">🖼️ Logo</p>
                   <div>
                     <label className="block text-xs font-semibold mb-1 text-gray-600">Logo URL</label>
-                    <input
-                      value={settings["logo_url"] || ""}
-                      onChange={(e) => setSettings((s) => ({ ...s, logo_url: e.target.value }))}
-                      className="w-full px-4 py-2.5 rounded-xl text-sm bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1a1464]"
-                      placeholder="/images/logo.jpeg"
-                    />
+                    <div className="flex gap-2">
+                      <input
+                        value={settings["logo_url"] || ""}
+                        onChange={(e) => setSettings((s) => ({ ...s, logo_url: e.target.value }))}
+                        className="flex-1 px-4 py-2.5 rounded-xl text-sm bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1a1464]"
+                        placeholder="Paste URL or upload image..."
+                      />
+                      {renderUploadButton("settings-logo", (url) => setSettings((s) => ({ ...s, logo_url: url })))}
+                    </div>
                     {settings["logo_url"] && (
                       <div className="mt-2">
                         <img src={settings["logo_url"]} alt="Logo preview" className="h-12 object-contain rounded" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />

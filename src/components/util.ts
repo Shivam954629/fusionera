@@ -1,6 +1,6 @@
 export const textileSlides = [
   {
-    src: "/images/slider/decor-main-aug2027.png",
+    src: "/images/slider/decor-main-jun2027.png",
     alt: "Fusionera Exhibition 2027",
   },
   {

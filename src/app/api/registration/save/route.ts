@@ -38,6 +38,16 @@ export async function POST(req: NextRequest) {
     if (!fields)
       return NextResponse.json({ error: "Invalid step." }, { status: 400 });
 
+    // Photos / business cards must be Cloudinary URLs (uploaded from the browser),
+    // never raw base64 — keeps the database small and fast.
+    const MEDIA_FIELDS = ["photo_url", "business_card_front", "business_card_back"];
+    for (const f of MEDIA_FIELDS) {
+      const v = data[f];
+      if (v === undefined || v === "") continue;
+      if (typeof v !== "string" || v.length > 500 || !/^https:\/\/res\.cloudinary\.com\//.test(v))
+        return NextResponse.json({ error: "Invalid image. Please upload the photo again." }, { status: 400 });
+    }
+
     const updates = fields.filter((f) => data[f] !== undefined);
     if (updates.length === 0) return NextResponse.json({ success: true });
 

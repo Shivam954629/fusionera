@@ -443,8 +443,16 @@ export default function VisitorRegistrationPage() {
   const handleFileUpload = async (field: string, file: File) => {
     const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
     const preset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
-    setUploadingField(field);
     setError("");
+    if (!file.type.startsWith("image/")) {
+      setError("Please choose an image file (JPG or PNG).");
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setError("Image is too large. Please choose a file under 10 MB.");
+      return;
+    }
+    setUploadingField(field);
     try {
       if (!cloudName || !preset) throw new Error("Upload is not configured.");
       const fd = new FormData();
