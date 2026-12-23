@@ -22,37 +22,34 @@ export default function ExhibitorManualPage() {
   return (
     <section
       id="exhibitor-manual"
-      className="w-full py-8 md:py-12 reveal-on-scroll reveal-zoom bg-[#5B9BD5]"
+      className="w-full py-8 md:py-12 reveal-on-scroll reveal-zoom bg-[#fffaf3]"
       data-reveal-delay="50"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="relative grid gap-6 p-4 text-[#00509d] sm:p-6 md:p-8">
+        <div className="relative grid gap-6 p-4 text-[#110c42] sm:p-6 md:p-8">
           <div>
             <div className="mt-4 w-fit">
-              <h2 className="text-2xl font-bold md:text-3xl text-white">Exhibitor Manual</h2>
-              <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
+              <h2 className="text-2xl font-bold md:text-3xl text-[#110c42]">Exhibitor Manual</h2>
             </div>
             <p className="mt-4 text-md leading-7 text-black">
               Everything you need to know to exhibit at Fusion The Era — from booking to post-show.
             </p>
 
             <div className="mt-8 w-fit">
-              <h3 className="text-xl font-bold text-[#00509d]">Step-by-Step Guide</h3>
-              <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
+              <h3 className="text-xl font-bold text-[#110c42]">Step-by-Step Guide</h3>
             </div>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {steps.map((s) => (
-                <div key={s.no} className="rounded-xl p-5 bg-white" style={{ border: "1px solid rgba(0,80,157,0.15)" }}>
-                  <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white text-sm font-black mb-3" style={{ background: "#00509d" }}>{s.no}</div>
-                  <h4 className="font-bold text-sm mb-1 text-[#00509d]">{s.title}</h4>
+                <div key={s.no} className="rounded-xl p-5 bg-white" style={{ border: "1px solid rgba(17,12,66,0.15)" }}>
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white text-sm font-black mb-3" style={{ background: "#110c42" }}>{s.no}</div>
+                  <h4 className="font-bold text-sm mb-1 text-[#110c42]">{s.title}</h4>
                   <p className="text-xs leading-6 text-gray-500">{s.desc}</p>
                 </div>
               ))}
             </div>
 
             <div className="mt-10 w-fit">
-              <h3 className="text-xl font-bold text-[#00509d]">Key Show Information</h3>
-              <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
+              <h3 className="text-xl font-bold text-[#110c42]">Key Show Information</h3>
             </div>
             <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
@@ -61,31 +58,30 @@ export default function ExhibitorManualPage() {
                 { label: "Edition", value: "1st Edition" },
                 { label: "Format", value: "B2B Only" },
               ].map((item) => (
-                <div key={item.label} className="rounded-xl p-4 text-center bg-white" style={{ border: "1px solid rgba(0,80,157,0.15)" }}>
+                <div key={item.label} className="rounded-xl p-4 text-center bg-white" style={{ border: "1px solid rgba(17,12,66,0.15)" }}>
                   <p className="text-xs text-gray-500 mb-1">{item.label}</p>
-                  <p className="font-bold text-sm text-[#00509d]">{item.value}</p>
+                  <p className="font-bold text-sm text-[#110c42]">{item.value}</p>
                 </div>
               ))}
             </div>
 
             <div className="mt-10 w-fit">
-              <h3 className="text-xl font-bold text-[#00509d]">Frequently Asked Questions</h3>
-              <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
+              <h3 className="text-xl font-bold text-[#110c42]">Frequently Asked Questions</h3>
             </div>
             <div className="mt-4 space-y-3">
               {faqs.map((f) => (
-                <div key={f.q} className="rounded-xl p-5 bg-white" style={{ border: "1px solid rgba(0,80,157,0.15)" }}>
-                  <p className="font-semibold text-sm text-[#00509d]">{f.q}</p>
+                <div key={f.q} className="rounded-xl p-5 bg-white" style={{ border: "1px solid rgba(17,12,66,0.15)" }}>
+                  <p className="font-semibold text-sm text-[#110c42]">{f.q}</p>
                   <p className="text-sm text-gray-500 leading-6 mt-1.5">{f.a}</p>
                 </div>
               ))}
             </div>
 
             <div className="mt-10 flex flex-col sm:flex-row gap-3">
-              <Link href="/exhibitors-registration" className="inline-block rounded px-8 py-3 text-white text-sm font-bold transition hover:opacity-90" style={{ background: "#00509d" }}>
+              <Link href="/exhibitors-registration" className="inline-block rounded px-8 py-3 text-white text-sm font-bold transition hover:opacity-90" style={{ background: "#110c42" }}>
                 Register as Exhibitor
               </Link>
-              <Link href="/contact" className="inline-block rounded px-8 py-3 text-sm font-semibold transition hover:opacity-80" style={{ color: "#00509d", border: "1px solid rgba(0,80,157,0.3)" }}>
+              <Link href="/contact" className="inline-block rounded px-8 py-3 text-sm font-semibold transition hover:opacity-80" style={{ color: "#110c42", border: "1px solid rgba(17,12,66,0.3)" }}>
                 Contact Us
               </Link>
             </div>

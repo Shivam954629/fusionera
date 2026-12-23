@@ -18,17 +18,16 @@ export default function List() {
   return (
     <section
       id="list"
-      className="w-full bg-[#5B9BD5] py-6 md:py-12 reveal-on-scroll reveal-zoom"
+      className="w-full bg-[#fffaf3] py-6 md:py-12 reveal-on-scroll reveal-zoom"
       data-reveal-delay="50"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="relative py-4 text-[#00509d] sm:py-6 md:py-8">
+        <div className="relative py-4 text-[#110c42] sm:py-6 md:py-8">
           <div className="w-fit">
-            <h2 className="text-2xl font-bold text-white md:text-3xl">
+            <h2 className="text-2xl font-bold text-[#110c42] md:text-3xl">
               {title}
             </h2>
 
-            <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
           </div>
 
           <div className="mt-4 space-y-3 md:space-y-4">

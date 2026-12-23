@@ -9,16 +9,15 @@ export default function PayStallAdvancePage() {
   return (
     <section
       id="PayStallAdvance"
-      className="w-full bg-[#5B9BD5] py-6 md:py-12 reveal-on-scroll reveal-zoom"
+      className="w-full bg-[#fffaf3] py-6 md:py-12 reveal-on-scroll reveal-zoom"
       data-reveal-delay="50"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="relative py-4 text-[#00509d] sm:py-6 md:py-8">
+        <div className="relative py-4 text-[#110c42] sm:py-6 md:py-8">
           <div className="w-fit">
-            <h2 className="text-2xl font-bold text-white md:text-3xl">
+            <h2 className="text-2xl font-bold text-[#110c42] md:text-3xl">
               Pay Stall Advance
             </h2>
-            <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
           </div>
 
           <div className="mt-4 space-y-3 md:space-y-4">
@@ -44,8 +43,7 @@ export default function PayStallAdvancePage() {
           </div>
 
           <div className="mt-8 w-fit">
-            <h3 className="text-xl font-bold text-white">Banking Details</h3>
-            <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
+            <h3 className="text-xl font-bold text-[#110c42]">Banking Details</h3>
           </div>
 
           <div className="mt-4 overflow-hidden rounded-xl shadow-md">
@@ -93,13 +91,12 @@ export default function PayStallAdvancePage() {
           </div>
 
           <div className="mt-8 w-fit">
-            <h3 className="text-xl font-bold text-white">Contact Our Team</h3>
-            <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
+            <h3 className="text-xl font-bold text-[#110c42]">Contact Our Team</h3>
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-xl border border-[#00509d]/15 bg-white p-5">
-              <p className="text-sm font-bold text-[#00509d]">Delhi</p>
+            <div className="rounded-xl border border-[#110c42]/15 bg-white p-5">
+              <p className="text-sm font-bold text-[#110c42]">Delhi</p>
               <p className="mt-3 text-base font-semibold text-black">
                 {siteSettings.contact_delhi_name}
               </p>
@@ -108,14 +105,14 @@ export default function PayStallAdvancePage() {
               </p>
               <a
                 href={`mailto:${siteSettings.contact_delhi_email}`}
-                className="mt-2 block text-sm text-[#00509d] hover:underline"
+                className="mt-2 block text-sm text-[#110c42] hover:underline"
               >
                 ✉️ {siteSettings.contact_delhi_email}
               </a>
             </div>
 
-            <div className="rounded-xl border border-[#00509d]/15 bg-white p-5">
-              <p className="text-sm font-bold text-[#00509d]">Mumbai</p>
+            <div className="rounded-xl border border-[#110c42]/15 bg-white p-5">
+              <p className="text-sm font-bold text-[#110c42]">Mumbai</p>
               <p className="mt-3 text-base font-semibold text-black">
                 {siteSettings.contact_mumbai_name}
               </p>
@@ -124,14 +121,14 @@ export default function PayStallAdvancePage() {
               </p>
               <a
                 href={`mailto:${siteSettings.contact_mumbai_email}`}
-                className="mt-2 block text-sm text-[#00509d] hover:underline"
+                className="mt-2 block text-sm text-[#110c42] hover:underline"
               >
                 ✉️ {siteSettings.contact_mumbai_email}
               </a>
             </div>
 
-            <div className="rounded-xl border border-[#00509d]/15 bg-white p-5">
-              <p className="text-sm font-bold text-[#00509d]">
+            <div className="rounded-xl border border-[#110c42]/15 bg-white p-5">
+              <p className="text-sm font-bold text-[#110c42]">
                 General Enquiries
               </p>
               <p className="mt-3 text-base font-semibold text-black">
@@ -139,7 +136,7 @@ export default function PayStallAdvancePage() {
               </p>
               <a
                 href="mailto:sales.info@fusiontheera.com"
-                className="mt-2 block text-sm text-[#00509d] hover:underline"
+                className="mt-2 block text-sm text-[#110c42] hover:underline"
               >
                 ✉️ sales.info@fusiontheera.com
               </a>

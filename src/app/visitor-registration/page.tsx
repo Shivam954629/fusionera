@@ -592,14 +592,13 @@ export default function VisitorRegistrationPage() {
   );
 
   return (
-    <div className="min-h-screen w-full bg-[#5B9BD5] px-4 py-6 sm:px-6 md:py-8 lg:px-10">
+    <div className="min-h-screen w-full bg-[#110c42] px-4 py-6 sm:px-6 md:py-8 lg:px-10">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-6 md:mb-8">
           <div className="inline-block">
             <h1 className="mb-2 text-3xl font-bold text-white">
               Visitor Registration
             </h1>
-            <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
           </div>
           {stage === "otp-phone" && (
             <p className="mt-3 text-sm text-gray-300">
@@ -2030,7 +2029,7 @@ export default function VisitorRegistrationPage() {
                 <p className="text-white font-black text-xl tracking-widest">
                   FUSION THE ERA
                 </p>
-                <p className="font-bold text-lg tracking-widest mt-0.5" style={{ color: "#f0b429" }}>
+                <p className="font-bold text-lg tracking-widest mt-0.5" style={{ color: "#f7b103" }}>
                   2027
                 </p>
                 <div
@@ -2078,7 +2077,7 @@ export default function VisitorRegistrationPage() {
               </div>
 
               {/* Bottom: VISITOR Bar */}
-              <div className="py-3 text-center" style={{ background: "#5B9BD5" }}>
+              <div className="py-3 text-center" style={{ background: "#fffaf3" }}>
                 <span className="text-white font-black text-2xl tracking-widest">
                   VISITOR
                 </span>

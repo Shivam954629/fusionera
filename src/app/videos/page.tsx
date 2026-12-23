@@ -41,13 +41,12 @@ export default function VideosPage() {
     url.startsWith("/videos/") || url.startsWith("/public/videos/");
 
   return (
-    <section className="w-full py-8 md:py-12 reveal-on-scroll reveal-zoom bg-[#5B9BD5]" data-reveal-delay="50">
+    <section className="w-full py-8 md:py-12 reveal-on-scroll reveal-zoom bg-[#fffaf3]" data-reveal-delay="50">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="relative grid gap-6 p-4 text-[#00509d] sm:p-6 md:p-8">
+        <div className="relative grid gap-6 p-4 text-[#110c42] sm:p-6 md:p-8">
           <div>
             <div className="mt-4 w-fit">
-              <h2 className="text-2xl font-bold md:text-3xl text-white">Video Gallery</h2>
-              <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
+              <h2 className="text-2xl font-bold md:text-3xl text-[#110c42]">Video Gallery</h2>
             </div>
             <p className="mt-2 text-sm text-gray-600">
               Watch our latest coverage and highlights from Fusion The Era
@@ -55,7 +54,7 @@ export default function VideosPage() {
 
             {loading && (
               <div className="py-20 text-center">
-                <div className="w-9 h-9 border-4 border-[#cae9ff] border-t-[#00509d] rounded-full animate-spin mx-auto" />
+                <div className="w-9 h-9 border-4 border-[#cae9ff] border-t-[#110c42] rounded-full animate-spin mx-auto" />
               </div>
             )}
 
@@ -65,7 +64,7 @@ export default function VideosPage() {
                 <button
                   onClick={() => { setLoading(true); loadVideos(); }}
                   className="mt-4 px-6 py-2.5 text-sm font-semibold text-white rounded"
-                  style={{ background: "#00509d" }}
+                  style={{ background: "#110c42" }}
                 >
                   Try Again
                 </button>
@@ -85,7 +84,7 @@ export default function VideosPage() {
                   const ytId = getYouTubeId(v.url);
                   const isPlaying = playingId === v.id;
                   return (
-                    <div key={v.id} className="overflow-hidden rounded-xl bg-black shadow-sm" style={{ border: "1px solid rgba(0,80,157,0.15)" }}>
+                    <div key={v.id} className="overflow-hidden rounded-xl bg-black shadow-sm" style={{ border: "1px solid rgba(17,12,66,0.15)" }}>
                       <div className="relative aspect-video bg-black">
                         {isPlaying && isLocalVideo(v.url) ? (
                           <video
@@ -112,14 +111,14 @@ export default function VideosPage() {
                             )}
                             <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
                               <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-lg">
-                                <svg width="22" height="22" fill="#00509d" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                                <svg width="22" height="22" fill="#110c42" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                               </div>
                             </div>
                           </button>
                         )}
                       </div>
                       <div className="px-4 py-3">
-                        <p className="font-semibold text-sm text-[#00509d]">{v.title}</p>
+                        <p className="font-semibold text-sm text-[#110c42]">{v.title}</p>
                         {isPlaying && (
                           <button onClick={() => setPlayingId(null)} className="mt-1 text-xs text-gray-400 hover:text-gray-600">Close</button>
                         )}

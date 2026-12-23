@@ -55,21 +55,21 @@ export default function VisitorDashboardPage() {
 
   if (loading)
     return (
-      <section className="min-h-screen flex items-center justify-center bg-[#5B9BD5]">
-        <div className="w-10 h-10 border-4 rounded-full animate-spin border-[#cae9ff] border-t-[#00509d]" />
+      <section className="min-h-screen flex items-center justify-center bg-[#110c42]">
+        <div className="w-10 h-10 border-4 rounded-full animate-spin border-[#cae9ff] border-t-[#110c42]" />
       </section>
     );
 
   if (error || !visitor)
     return (
-      <section className="min-h-screen flex items-center justify-center px-4 bg-[#5B9BD5]">
-        <div className="w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-sm" style={{ border: "1px solid rgba(0,80,157,0.15)" }}>
-          <h1 className="text-xl font-bold text-[#00509d]">Unable to load your pass</h1>
+      <section className="min-h-screen flex items-center justify-center px-4 bg-[#110c42]">
+        <div className="w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-sm" style={{ border: "1px solid rgba(17,12,66,0.15)" }}>
+          <h1 className="text-xl font-bold text-[#110c42]">Unable to load your pass</h1>
           <p className="mt-2 text-sm text-gray-500">{error || "Please sign in again to continue."}</p>
           <button
             onClick={() => router.replace("/visitor-registration")}
             className="mt-5 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-            style={{ background: "#00509d" }}
+            style={{ background: "#110c42" }}
           >
             Go to registration
           </button>
@@ -78,10 +78,10 @@ export default function VisitorDashboardPage() {
     );
 
   return (
-    <div className="min-h-screen bg-[#5B9BD5]">
+    <div className="min-h-screen bg-[#110c42]">
       {/* HERO BANNER */}
       <section className="relative isolate w-full overflow-hidden py-14 md:py-20">
-        <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(120deg,#002f6c 0%,#00509d 100%)" }} />
+        <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(120deg,#002f6c 0%,#110c42 100%)" }} />
         <div className="absolute inset-0 -z-10 bg-black/10" />
         <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-10">
           <p className="text-xs font-extrabold uppercase tracking-[0.3em] mb-3 text-white/70">Fusion The Era 2027</p>
@@ -95,14 +95,14 @@ export default function VisitorDashboardPage() {
 
       {/* PASS CARD */}
       <div className="mx-auto w-full max-w-lg px-4 py-10 sm:px-6">
-        <div className="rounded-2xl overflow-hidden shadow-xl" style={{ border: "1px solid rgba(0,80,157,0.2)" }}>
-          <div className="h-2" style={{ background: "#00509d" }} />
+        <div className="rounded-2xl overflow-hidden shadow-xl" style={{ border: "1px solid rgba(17,12,66,0.2)" }}>
+          <div className="h-2" style={{ background: "#110c42" }} />
 
           <div className="bg-white px-6 pt-6 pb-8 space-y-4">
             {/* QR Code — primary element */}
             {visitor.qrCode ? (
-              <div className="rounded-xl p-5 text-center" style={{ background: "#f0f6ff", border: "1px solid rgba(0,80,157,0.12)" }}>
-                <p className="text-xs font-bold uppercase tracking-widest text-[#00509d] mb-3">
+              <div className="rounded-xl p-5 text-center" style={{ background: "#f0f6ff", border: "1px solid rgba(17,12,66,0.12)" }}>
+                <p className="text-xs font-bold uppercase tracking-widest text-[#110c42] mb-3">
                   Scan at Entry Gate
                 </p>
                 <div className="inline-block p-3 bg-white rounded-xl shadow-sm">
@@ -113,43 +113,43 @@ export default function VisitorDashboardPage() {
                   href={visitor.qrCode}
                   download={`fusionera-pass-${visitor.regNo}.png`}
                   className="inline-block mt-3 px-5 py-2 rounded-xl text-white text-sm font-semibold transition hover:opacity-90"
-                  style={{ background: "#00509d" }}
+                  style={{ background: "#110c42" }}
                 >
                   📥 Download Pass
                 </a>
               </div>
             ) : (
-              <div className="rounded-xl p-4 text-center" style={{ background: "#f0f6ff", border: "1px solid rgba(0,80,157,0.12)" }}>
+              <div className="rounded-xl p-4 text-center" style={{ background: "#f0f6ff", border: "1px solid rgba(17,12,66,0.12)" }}>
                 <p className="text-sm text-gray-500">QR code will appear after full registration is complete.</p>
               </div>
             )}
 
             {/* Reg No */}
-            <div className="rounded-xl p-4 text-center" style={{ background: "linear-gradient(135deg,#002f6c,#00509d)" }}>
+            <div className="rounded-xl p-4 text-center" style={{ background: "linear-gradient(135deg,#002f6c,#110c42)" }}>
               <p className="text-xs font-extrabold uppercase tracking-widest mb-1 text-white/70">Registration Number</p>
               <p className="text-3xl font-black text-white tracking-widest">{visitor.regNo}</p>
             </div>
 
             {/* Details Grid */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl p-3" style={{ background: "#e8f4ff", border: "1px solid rgba(0,80,157,0.12)" }}>
+              <div className="rounded-xl p-3" style={{ background: "#e8f4ff", border: "1px solid rgba(17,12,66,0.12)" }}>
                 <p className="text-xs mb-0.5 text-gray-500">Name</p>
-                <p className="text-sm font-semibold text-[#00509d]">{visitor.fullName}</p>
+                <p className="text-sm font-semibold text-[#110c42]">{visitor.fullName}</p>
               </div>
-              <div className="rounded-xl p-3" style={{ background: "#e8f4ff", border: "1px solid rgba(0,80,157,0.12)" }}>
+              <div className="rounded-xl p-3" style={{ background: "#e8f4ff", border: "1px solid rgba(17,12,66,0.12)" }}>
                 <p className="text-xs mb-0.5 text-gray-500">Phone</p>
-                <p className="text-sm font-semibold text-[#00509d]">{visitor.phone}</p>
+                <p className="text-sm font-semibold text-[#110c42]">{visitor.phone}</p>
               </div>
               {visitor.email && (
-                <div className="rounded-xl p-3 col-span-2" style={{ background: "#e8f4ff", border: "1px solid rgba(0,80,157,0.12)" }}>
+                <div className="rounded-xl p-3 col-span-2" style={{ background: "#e8f4ff", border: "1px solid rgba(17,12,66,0.12)" }}>
                   <p className="text-xs mb-0.5 text-gray-500">Email</p>
-                  <p className="text-sm font-semibold text-[#00509d]">{visitor.email}</p>
+                  <p className="text-sm font-semibold text-[#110c42]">{visitor.email}</p>
                 </div>
               )}
             </div>
 
             {/* Event Info */}
-            <div className="rounded-xl p-4 text-center" style={{ background: "#00509d" }}>
+            <div className="rounded-xl p-4 text-center" style={{ background: "#110c42" }}>
               <p className="text-sm font-semibold text-white">
                 📅 {siteSettings.event_date} &nbsp;·&nbsp; 📍 {siteSettings.event_venue} &nbsp;·&nbsp; 🎟️ Free Entry
               </p>
@@ -158,7 +158,7 @@ export default function VisitorDashboardPage() {
             <button
               onClick={handleLogout}
               className="w-full py-3 rounded-xl text-sm font-medium transition hover:opacity-80"
-              style={{ color: "#00509d", border: "1px solid rgba(0,80,157,0.2)", background: "transparent" }}
+              style={{ color: "#110c42", border: "1px solid rgba(17,12,66,0.2)", background: "transparent" }}
             >
               Logout
             </button>

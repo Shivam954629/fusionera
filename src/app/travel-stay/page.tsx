@@ -35,28 +35,27 @@ export default function TravelStayPage() {
   return (
     <section
       id="TravelStay"
-      className="w-full bg-[#5B9BD5] py-6 md:py-12 reveal-on-scroll reveal-zoom"
+      className="w-full bg-[#fffaf3] py-6 md:py-12 reveal-on-scroll reveal-zoom"
       data-reveal-delay="50"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="relative py-4 text-[#00509d] sm:py-6 md:py-8">
+        <div className="relative py-4 text-[#110c42] sm:py-6 md:py-8">
           <div className="w-fit">
-            <h2 className="text-2xl font-bold text-white md:text-3xl">
+            <h2 className="text-2xl font-bold text-[#110c42] md:text-3xl">
               {title}
             </h2>
-            <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
           </div>
 
           {siteSettings.event_venue && (
             <p className="mt-4 text-left text-sm leading-6 text-black sm:text-base sm:leading-7">
-              <span className="font-semibold text-white">Venue:</span>{" "}
+              <span className="font-semibold text-[#110c42]">Venue:</span>{" "}
               {siteSettings.event_venue}
             </p>
           )}
 
           {siteSettings.event_date && (
             <p className="mt-2 text-left text-sm leading-6 text-black sm:text-base sm:leading-7">
-              <span className="font-semibold text-white">Event Date:</span>{" "}
+              <span className="font-semibold text-[#110c42]">Event Date:</span>{" "}
               {siteSettings.event_date}
             </p>
           )}
@@ -74,19 +73,18 @@ export default function TravelStayPage() {
 
           <div className="mt-8">
             <div className="w-fit">
-              <h3 className="text-xl font-bold text-white md:text-2xl">
+              <h3 className="text-xl font-bold text-[#110c42] md:text-2xl">
                 Getting There
               </h3>
-              <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
             </div>
 
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {TRAVEL_POINTS.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-xl border border-[#00509d]/15 bg-white/90 px-4 py-3 text-sm leading-6 text-[#00509d] shadow-sm"
+                  className="flex items-start gap-3 rounded-xl border border-[#110c42]/15 bg-white/90 px-4 py-3 text-sm leading-6 text-[#110c42] shadow-sm"
                 >
-                  <span className="mt-1 flex-shrink-0 text-[#f0b429]">
+                  <span className="mt-1 flex-shrink-0 text-[#f7b103]">
                     ●
                   </span>
                   <span>{item}</span>
@@ -97,19 +95,18 @@ export default function TravelStayPage() {
 
           <div className="mt-8 md:mt-10">
             <div className="w-fit">
-              <h3 className="text-xl font-bold text-white md:text-2xl">
+              <h3 className="text-xl font-bold text-[#110c42] md:text-2xl">
                 Recommended Stay
               </h3>
-              <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
             </div>
 
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {STAY_POINTS.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-xl border border-[#00509d]/15 bg-white/90 px-4 py-3 text-sm leading-6 text-[#00509d] shadow-sm"
+                  className="flex items-start gap-3 rounded-xl border border-[#110c42]/15 bg-white/90 px-4 py-3 text-sm leading-6 text-[#110c42] shadow-sm"
                 >
-                  <span className="mt-1 flex-shrink-0 text-[#f0b429]">
+                  <span className="mt-1 flex-shrink-0 text-[#f7b103]">
                     ●
                   </span>
                   <span>{item}</span>

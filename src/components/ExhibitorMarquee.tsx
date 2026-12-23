@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { display } from "@/components/displayFont";
 
 interface Brand {
   id: number | string;
@@ -26,6 +27,8 @@ const slogans: Record<string, string> = {
   "IndiChef":                 "",
   "goodflame":                "",
 };
+
+const COLORS = ["#ed342c", "#f7b103", "#01c4e5", "#fc2467", "#9a29bc", "#8d4efd"];
 
 // Brands with dark/coloured backgrounds — skip multiply blend
 const darkBgBrands = new Set(["Royal Chef", "Nagina", "Steel Edge", "Bronzerr", "Expo Earth"]);
@@ -62,7 +65,7 @@ const fallbackBrands: Brand[] = [
 function BrandLogo({ brand }: { brand: Brand }) {
   if (!brand.logo_url) {
     return (
-      <div style={{ width: "200px", height: "110px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <span style={{ fontWeight: 800, fontSize: "18px", color: "#0c1148", textAlign: "center" }}>
           {brand.name}
         </span>
@@ -75,8 +78,8 @@ function BrandLogo({ brand }: { brand: Brand }) {
       src={brand.logo_url.replace(/ /g, "%20")}
       alt={brand.name}
       style={{
-        width: "200px",
-        height: "110px",
+        width: "100%",
+        height: "100%",
         objectFit: "contain",
         mixBlendMode: darkBgBrands.has(brand.name) ? "normal" : "multiply",
       }}
@@ -111,41 +114,52 @@ export default function ExhibitorMarquee() {
       .catch(() => {});
   }, []);
 
-  const copies = 4;
-  const track = Array.from({ length: copies }, () => brands).flat();
+  // two rows running opposite ways
+  const rows = [brands.filter((_, i) => i % 2 === 0), brands.filter((_, i) => i % 2 === 1)].filter((r) => r.length > 0);
+  const fade = "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)";
 
   return (
-    <div className="w-full" style={{ background: "#f0b429", borderTop: "4px solid #1a1464" }}>
-      <div
-        className="w-full overflow-hidden"
-        style={{ borderTop: "1px solid #dde3ef", borderBottom: "1px solid #dde3ef" }}
-      >
-        <style>{`
-          @keyframes marquee-brands {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-25%); }
-          }
-          .brands-track {
-            display: flex;
-            align-items: center;
-            width: max-content;
-            animation: marquee-brands ${brands.length * 3}s linear infinite;
-          }
-          .brands-track:hover { animation-play-state: paused; }
-        `}</style>
-
-        <div className="brands-track">
-          {track.map((brand, i) => (
-            <div
-              key={`${brand.id}-${i}`}
-              className="inline-flex items-center justify-center flex-shrink-0 select-none"
-              style={{ padding: "20px 48px", borderRight: "1px solid #e5e7eb" }}
-            >
-              <BrandLogo brand={brand} />
-            </div>
-          ))}
-        </div>
+    <section className="w-full overflow-hidden bg-[#fffaf3] py-14 text-[#110c42] md:py-16">
+      <h2 className={`${display.className} px-4 text-center text-4xl lg:text-5xl`}>Exhibitors</h2>
+      <div aria-hidden className="mx-auto mt-4 flex w-36 overflow-hidden rounded-full">
+        {COLORS.map((c) => (
+          <span key={c} className="h-1.5 flex-1" style={{ background: c }} />
+        ))}
       </div>
-    </div>
+
+      <style>{`
+        @keyframes marquee-brands {
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(-25%); }
+        }
+        .brands-track { display: flex; width: max-content; animation: marquee-brands linear infinite; }
+        .brands-row:hover .brands-track { animation-play-state: paused; }
+        .brand-card { transition: transform .3s ease, box-shadow .3s ease; box-shadow: 0 10px 24px -14px rgba(17,12,66,.35); }
+        .brand-card:hover { transform: translateY(-8px) scale(1.04); box-shadow: 0 22px 34px -16px rgba(17,12,66,.45); }
+        @media (prefers-reduced-motion: reduce) { .brands-track { animation: none; } .brand-card { transition: none; } }
+      `}</style>
+
+      <div className="mt-8">
+        {rows.map((row, r) => (
+          <div key={r} className="brands-row w-full overflow-hidden" style={{ maskImage: fade, WebkitMaskImage: fade }}>
+            <div
+              className="brands-track"
+              style={{ animationDuration: `${row.length * 5}s`, animationDirection: r === 1 ? "reverse" : "normal" }}
+            >
+              {Array.from({ length: 4 }, () => row).flat().map((brand, i) => (
+                <div key={`${brand.id}-${i}`} aria-hidden={i >= row.length} className="shrink-0 select-none px-2.5 py-3">
+                  <div
+                    className="brand-card h-28 w-44 rounded-2xl border-b-4 bg-white p-3.5 sm:h-32 sm:w-56"
+                    style={{ borderColor: COLORS[(i % row.length) % COLORS.length] }}
+                  >
+                    <BrandLogo brand={brand} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }

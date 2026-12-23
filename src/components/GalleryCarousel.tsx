@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import { display } from "@/components/displayFont";
 
 interface GalleryImage {
   id: number | string;
@@ -10,8 +11,6 @@ interface GalleryImage {
   is_published: boolean;
 }
 
-
-const Divider = () => <div className="h-0.5 w-16 my-3 mx-auto" style={{ background: "#e84030" }} />;
 
 const fallbackImages: GalleryImage[] = [
   { id: "f1", title: "", url: "/images/catalogue/houseware-1.jpg",      category: "", is_published: true },
@@ -59,72 +58,60 @@ export default function GalleryCarousel() {
     return () => window.removeEventListener("keydown", onKey);
   }, [prev, next]);
 
-  const getImg = (offset: number) => images[(index + offset + images.length) % images.length];
-  const visible = images.length >= 3 ? 3 : images.length;
-
   return (
     <>
-      <section className="w-full py-14 md:py-18" style={{ background: "#5B9BD5", borderTop: "4px solid #f0b429" }}>
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10">
-          <div className="text-center mb-10">
-            <h2 className="text-[15px] font-extrabold uppercase tracking-[0.2em]" style={{ color: "#0B0F2B" }}>Photo Gallery</h2>
-            <Divider />
-          </div>
-
-          {/* 3 equal images */}
-          <div className="relative">
-            <div className={`grid gap-3 ${visible === 3 ? "grid-cols-3" : visible === 2 ? "grid-cols-2" : "grid-cols-1"}`}>
-              {Array.from({ length: visible }).map((_, i) => {
-                const img = getImg(i);
-                return (
-                  <div
-                    key={`${img.id}-${i}`}
-                    className="cursor-pointer overflow-hidden rounded-sm"
-                    onClick={() => setLightbox(img)}
-                  >
-                    <div className="aspect-[4/3]">
-                      <img
-                        src={img.url}
-                        alt={img.title}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  </div>
-                );
-              })}
+      <section className="w-full overflow-hidden bg-[#fffaf3] py-14 text-[#110c42] md:py-20">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 className={`${display.className} text-3xl lg:text-4xl`}>Photo Gallery</h2>
+            <div className="flex items-center gap-2">
+              <button onClick={prev} aria-label="Previous photos" className="h-11 w-11 rounded-full border border-[#110c42]/30 text-xl transition-colors hover:bg-[#110c42] hover:text-white">‹</button>
+              <button onClick={next} aria-label="Next photos" className="h-11 w-11 rounded-full border border-[#110c42]/30 text-xl transition-colors hover:bg-[#110c42] hover:text-white">›</button>
+              <Link href="/gallery" className="ml-2 inline-flex h-11 items-center rounded-xl bg-[#110c42] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#241c6b]">
+                View More
+              </Link>
             </div>
-
-            <button
-              onClick={prev}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-8 h-8 rounded-full shadow-md flex items-center justify-center text-white transition text-lg"
-              style={{ background: "rgba(255,255,255,0.9)", border: "none", color: "#5B9BD5" }}
-            >‹</button>
-            <button
-              onClick={next}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-8 h-8 rounded-full shadow-md flex items-center justify-center text-white transition text-lg"
-              style={{ background: "rgba(255,255,255,0.9)", border: "none", color: "#5B9BD5" }}
-            >›</button>
           </div>
 
-          <div className="flex justify-center gap-2 mt-5">
+          {/* 3D coverflow: the centre photo faces you, the others turn away */}
+          <div className="relative h-[240px] sm:h-[360px] lg:h-[440px]" style={{ perspective: 1200 }}>
+            {images.map((img, i) => {
+              // shortest way round the ring from the current photo
+              let o = (i - index + images.length) % images.length;
+              if (o > images.length / 2) o -= images.length;
+              const far = Math.abs(o) > 2;
+              return (
+                <button
+                  type="button"
+                  key={img.id}
+                  aria-label={o === 0 ? img.title || "Open photo" : `Show photo ${i + 1}`}
+                  tabIndex={far ? -1 : 0}
+                  onClick={() => (o === 0 ? setLightbox(img) : setIndex(i))}
+                  className="absolute left-1/2 top-0 h-full w-[68%] overflow-hidden shadow-2xl transition-[transform,opacity,filter] duration-700 ease-out sm:w-[52%]"
+                  style={{
+                    transform: `translateX(calc(-50% + ${o * 52}%)) translateZ(${-Math.abs(o) * 220}px) rotateY(${o * -34}deg)`,
+                    opacity: far ? 0 : 1,
+                    // side photos stay solid, only a little dimmer
+                    filter: `brightness(${1 - Math.abs(o) * 0.16})`,
+                    pointerEvents: far ? "none" : "auto",
+                    zIndex: 10 - Math.abs(o),
+                  }}
+                >
+                  <img src={img.url} alt={img.title} className="h-full w-full object-cover" />
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
             {images.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setIndex(i)}
-                className={`rounded-full transition-all ${i === index ? "w-5 h-2" : "w-2 h-2"}`}
-                style={{ background: i === index ? "#ffffff" : "rgba(255,255,255,0.35)" }}
+                aria-label={`Show photo ${i + 1}`}
+                className={`h-2 rounded-full ${i === index ? "w-6 bg-[#dc2b23]" : "w-2 bg-[#110c42]/25"}`}
               />
             ))}
-          </div>
-
-          <div className="text-center mt-7">
-            <Link
-              href="/gallery"
-              className="inline-block rounded px-8 py-2.5 text-sm font-semibold text-white transition"
-              style={{ background: "#f0b429", color: "#0B0F2B", boxShadow: "0 4px 14px rgba(240,180,41,0.3)" }}
-            >
-              View More
-            </Link>
           </div>
         </div>
       </section>

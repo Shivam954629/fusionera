@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { textileSlides } from "@/components/util";
+import { display } from "@/components/displayFont";
 
 export default function Section1() {
   const [activeTextileSlide, setActiveTextileSlide] = useState(0);
@@ -55,166 +56,115 @@ export default function Section1() {
   };
 
   return (
-    <section
-      id="featured"
-      className="relative isolate w-full overflow-hidden py-8 sm:py-10 md:py-14 lg:py-16"
-    >
-      {/* BACKGROUND */}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(120deg,#090f2d_0%,#0f1a4f_48%,#1a2f7f_100%)]"></div>
-
-      {/* OVERLAY */}
-      <div className="absolute inset-0 -z-10 bg-black/35"></div>
-
-      {/* GLOW EFFECTS */}
-      <div className="pointer-events-none absolute -left-10 top-0 h-40 w-40 rounded-full bg-[#26d1ff]/10 blur-3xl"></div>
-      <div className="pointer-events-none absolute -right-8 bottom-0 h-40 w-40 rounded-full bg-[#ffb25a]/10 blur-3xl"></div>
-
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-stretch gap-5 px-4 sm:px-6 md:gap-8 lg:grid-cols-2 lg:px-10">
-        {/* LEFT SIDE */}
-        <div className="flex h-full min-w-0 flex-col justify-center rounded-2xl border border-white/10 bg-white/5 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-6 lg:rounded-[2rem]">
-          {/* LOGO */}
-          <div className="flex w-full items-center justify-center">
-            <div className="flex w-full max-w-[18rem] items-center justify-center rounded-xl border border-white/30 bg-white/[0.03] px-5 py-3 backdrop-blur-xl">
-              <img
-                src="/images/logo.jpeg"
-                alt="Fusionera"
-                className="h-auto w-full max-w-[14rem] object-contain"
-              />
-            </div>
-          </div>
-
-          {/* TITLE */}
-          <h1 className="mt-5 text-center text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Our Exhibitions
+    <section id="featured" className="w-full overflow-hidden bg-[#fffaf3] py-8 text-[#110c42] sm:py-10 lg:py-8">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-x-14 lg:px-10">
+        {/* HEADLINE */}
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end">
+          <h1 className={`${display.className} text-[2.25rem] font-semibold leading-[1.1] sm:text-5xl lg:text-[3.1rem]`}>
+            India&rsquo;s B2B trade show for <span className="text-[#dc2b23]">houseware</span> and{" "}
+            <span className="text-[#9a29bc]">home products</span>
           </h1>
 
-          {/* DATE */}
-          <div className="mt-4 flex items-center justify-center gap-2">
-            <span className="hidden h-px w-10 bg-gradient-to-r from-transparent via-[#ffd64d] to-transparent sm:block"></span>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-[#4a4670] sm:text-lg">
+            Houseware, kitchenware, home décor, HORECA ware, stainless steel and lifestyle products
+          </p>
 
-            <div className="rounded-xl border border-white/20 bg-[#101a43]/50 px-3 py-2 backdrop-blur-xl sm:px-4">
-              <p className="text-center text-base font-black text-[#ffd238] sm:text-xl">
-              19
-                <sup className="text-[0.5em]">th</sup>, 20
-                <sup className="text-[0.5em]">th</sup>, 21
-                <sup className="text-[0.5em]">th</sup>
-                <span className="mx-2 text-white">JUNE</span>
-                2027
-              </p>
-            </div>
-
-            <span className="hidden h-px w-10 bg-gradient-to-r from-transparent via-[#ffd64d] to-transparent sm:block"></span>
-          </div>
-
-          {/* LOCATION */}
-          <div className="mt-5 flex items-start justify-center gap-3 text-center text-white">
-            <div className="mt-1">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="h-7 w-7 fill-current text-white"
-              >
-                <path d="M12 2.25a7.6 7.6 0 0 0-7.6 7.6c0 5.73 7.6 12.1 7.6 12.1s7.6-6.37 7.6-12.1A7.6 7.6 0 0 0 12 2.25Zm0 10.5a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8Z" />
+          <div className="mt-4 flex flex-col gap-3 text-sm font-semibold sm:flex-row sm:gap-8 sm:text-base">
+            <p className="flex items-center gap-2.5">
+              <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-[#fc2467]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
               </svg>
-            </div>
-
-            <h4 className="text-[clamp(1rem,1.6vw,1.3rem)] font-semibold leading-snug">
-              Bharat Mandapam, Pragati Maidan,
-              <br />
-              New Delhi, India
-            </h4>
+              19 – 21 June 2027
+            </p>
+            <p className="flex items-center gap-2.5">
+              <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-[#9a29bc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 21s-7-5.8-7-11.5a7 7 0 0 1 14 0C19 15.2 12 21 12 21Z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+              Bharat Mandapam, Pragati Maidan, New Delhi
+            </p>
           </div>
 
-          {/* COUNTDOWN */}
-          <div className="mt-6 rounded-2xl border border-white/15 bg-white/[0.08] p-3 shadow-[0_15px_40px_rgba(0,0,0,0.35)] backdrop-blur-2xl sm:p-4">
-            <p className="text-center text-xs font-extrabold uppercase tracking-[0.25em] text-[#8cecff]">
-              SHOW STARTS IN
-            </p>
-
-            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {[
-                { label: "Days", value: countdown.days },
-                { label: "Hours", value: countdown.hours },
-                { label: "Minutes", value: countdown.minutes },
-                { label: "Seconds", value: countdown.seconds },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl border border-white/10 bg-[#111832]/60 px-2 py-3 text-center"
-                >
-                  <p className="text-[clamp(1.2rem,2vw,1.8rem)] font-black text-white">
-                    {String(item.value).padStart(2, "0")}
-                  </p>
-
-                  <p className="mt-1 text-[0.6rem] font-bold uppercase tracking-wide text-white/80">
-                    {item.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* BUTTON */}
-            <a
-              href="/visitor-registration"
-              className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#60A5FA] px-5 py-3 text-[clamp(0.95rem,1.5vw,1.2rem)] font-extrabold text-white shadow-[0_10px_30px_rgba(96,165,250,0.32)] transition duration-300 hover:scale-[1.01] hover:shadow-[0_14px_35px_rgba(96,165,250,0.35)]"
-            >
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href="/visitor-registration" className="inline-flex items-center justify-center rounded-xl bg-[#dc2b23] px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#c3211a]">
               Visitor Registration
+            </a>
+            <a href="/exhibitors-registration" className="inline-flex items-center justify-center rounded-xl border-2 border-[#110c42] px-7 py-3 text-base font-semibold transition-colors hover:bg-[#110c42] hover:text-white">
+              Exhibitor Registration
             </a>
           </div>
         </div>
 
-        {/* RIGHT SIDE */}
-        <div className="flex h-full min-w-0">
-          <div className="w-full rounded-2xl border border-white/10 bg-white/10 p-3 shadow-[0_25px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-4 lg:rounded-[2rem]">
-            <div className="relative h-[320px] overflow-hidden rounded-[1.35rem] sm:h-[420px] lg:h-full lg:min-h-[500px] lg:rounded-[1.7rem]">
+        {/* MOSAIC — the same 3×3 tile grid as the logo */}
+        <div className="grid aspect-square w-full min-w-0 grid-cols-3 grid-rows-3 gap-2 sm:gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[540px] lg:self-center lg:justify-self-end">
+          <div className="relative col-span-2 row-span-2 overflow-hidden rounded-tl-[64px] bg-[#f4ece0] sm:rounded-tl-[120px]">
+            {textileSlides.map((slide, index) => (
+              <img
+                key={slide.src}
+                src={slide.src}
+                alt={slide.alt}
+                aria-hidden={activeTextileSlide !== index}
+                className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${
+                  activeTextileSlide === index ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))}
+
+            <button onClick={goToPrevTextileSlide} aria-label="Previous slide" className="absolute left-2 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full bg-white/90 text-lg text-[#110c42] hover:bg-white">
+              ‹
+            </button>
+            <button onClick={goToNextTextileSlide} aria-label="Next slide" className="absolute right-2 top-1/2 h-9 w-9 -translate-y-1/2 rounded-full bg-white/90 text-lg text-[#110c42] hover:bg-white">
+              ›
+            </button>
+
+            <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-[#110c42]/70 px-2.5 py-1.5">
               {textileSlides.map((slide, index) => (
-                <div
-                  key={slide.src}
-                  className={`absolute inset-0 transition-all duration-700 ${
-                    activeTextileSlide === index ? "opacity-100" : "opacity-0"
-                  }`}
-                >
-                  <img
-                    src={slide.src}
-                    alt={slide.alt}
-                    className="h-full w-full object-cover object-top"
-                  />
-                  </div>
-
-             
+                <button
+                  key={slide.alt}
+                  onClick={() => setActiveTextileSlide(index)}
+                  aria-label={`Show ${slide.alt}`}
+                  className={`h-2 rounded-full ${activeTextileSlide === index ? "w-6 bg-white" : "w-2 bg-white/50"}`}
+                />
               ))}
-
-              {/* PREV BUTTON */}
-              <button
-                onClick={goToPrevTextileSlide}
-                className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/40 px-3 py-2 text-white backdrop-blur hover:bg-black/60"
-              >
-                ‹
-              </button>
-
-              {/* NEXT BUTTON */}
-              <button
-                onClick={goToNextTextileSlide}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/40 px-3 py-2 text-white backdrop-blur hover:bg-black/60"
-              >
-                ›
-              </button>
-
-              {/* DOTS */}
-              <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
-                {textileSlides.map((slide, index) => (
-                  <button
-                    key={slide.alt}
-                    onClick={() => setActiveTextileSlide(index)}
-                    className={`h-2 rounded-full transition-all ${
-                      activeTextileSlide === index
-                        ? "w-8 bg-white"
-                        : "w-2 bg-white/40"
-                    }`}
-                  />
-                ))}
-              </div>
             </div>
+          </div>
+
+          <div aria-hidden="true" className="rounded-tr-full bg-[#f7b103]" />
+
+          <div className="overflow-hidden">
+            <img src="/images/catalogue/vases.jpg" alt="Home décor vases" className="h-full w-full object-cover" />
+          </div>
+
+          <a href="/range" className="flex flex-col justify-end rounded-bl-[48px] bg-[#9a29bc] p-3 text-white transition-colors hover:bg-[#83209f] sm:rounded-bl-[80px] sm:p-5">
+            <span className="text-right text-sm font-semibold leading-tight sm:text-xl">
+              Product
+              <br />
+              range →
+            </span>
+          </a>
+
+          <div className="overflow-hidden">
+            <img src="/images/catalogue/brass-hotpots.jpg" alt="Brass hotpots" className="h-full w-full object-cover" />
+          </div>
+
+          <div aria-hidden="true" className="rounded-br-full bg-[#01c4e5]" />
+        </div>
+
+        {/* COUNTDOWN */}
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <p className="text-sm font-semibold text-[#4a4670]">Show starts in</p>
+          <div className="mt-3 grid max-w-md grid-cols-4 gap-2 sm:gap-3">
+            {[
+              { label: "Days", value: countdown.days, color: "border-[#fc2467]" },
+              { label: "Hours", value: countdown.hours, color: "border-[#f7b103]" },
+              { label: "Minutes", value: countdown.minutes, color: "border-[#01c4e5]" },
+              { label: "Seconds", value: countdown.seconds, color: "border-[#8d4efd]" },
+            ].map((item) => (
+              <div key={item.label} className={`rounded-xl border-t-4 bg-white py-3 text-center shadow-sm ${item.color}`}>
+                <p className="text-2xl font-semibold tabular-nums sm:text-3xl">{String(item.value).padStart(2, "0")}</p>
+                <p className="mt-0.5 text-xs text-[#4a4670]">{item.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

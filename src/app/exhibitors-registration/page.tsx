@@ -79,7 +79,7 @@ export default function ExhibitorRegistrationPage() {
   const blueBg = { background: "#1a1464" };
 
   return (
-    <div className="min-h-screen w-full bg-[#5B9BD5] px-4 py-8 sm:px-6 md:py-12 lg:px-10">
+    <div className="min-h-screen w-full bg-[#110c42] px-4 py-8 sm:px-6 md:py-12 lg:px-10">
         <div className="max-w-5xl mx-auto">
           <div className="mb-6 md:mb-8" />
 
@@ -89,7 +89,6 @@ export default function ExhibitorRegistrationPage() {
       Exhibitors Registration
     </h1>
 
-    <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
   </div>
 
   <p className="mt-3 text-sm text-gray-300">

@@ -6,6 +6,57 @@ import { useRouter, usePathname } from "next/navigation";
 import { useSiteSettings } from "@/lib/useSiteSettings";
 import BrandMarquee from "@/components/BrandMarquee";
 
+const NAV: { label: string; href: string; color: string; children?: [string, string][] }[] = [
+  { label: "Home", href: "/", color: "#ed342c" },
+  {
+    label: "Fusion The Era",
+    href: "/",
+    color: "#f7b103",
+    children: [
+      ["About Fusion The Era", "/about"],
+      ["About The Show", "/show"],
+      ["About Organiser", "/organizer"],
+      ["Trade Show Facts", "/trade"],
+      ["Post Show Report", "/report"],
+      ["Product Range", "/range"],
+    ],
+  },
+  {
+    label: "Visitors",
+    href: "/whoshouldvisit",
+    color: "#01c4e5",
+    children: [
+      ["Who Should Visit", "/whoshouldvisit"],
+      ["Benefits", "/benefits"],
+      ["Visitor Comments", "/comments"],
+      ["Visiting Hours", "/visiting-hours"],
+      ["Visitor Facilities", "/visitor-facilities"],
+      ["Travel & Stay", "/travel-stay"],
+      ["Reaching The Venue", "/reaching-the-venue"],
+    ],
+  },
+  {
+    label: "Exhibitors",
+    href: "/whoshouldexhibit",
+    color: "#fc2467",
+    children: [
+      ["Who Should Exhibit?", "/whoshouldexhibit"],
+      ["Benefits", "/exhibitorbenefits"],
+      ["Exhibitor Profile", "/exhibitorprofile"],
+      ["Exhibitor Comments", "/exhibitorcomments"],
+      ["Exhibitors List", "/exhibitorlist"],
+      ["Exhibitor Facilities", "/exhibitor-facilities"],
+      ["Exhibitor Brochure", "/exhibitor-brochure"],
+      ["Travel & Stay", "/travel-stay"],
+    ],
+  },
+  { label: "Videos", href: "/videos", color: "#9a29bc" },
+  { label: "Podcast", href: "/podcast", color: "#8d4efd" },
+  { label: "Newsletter", href: "/newsletter", color: "#ed342c" },
+  { label: "Pay Stall Advance", href: "/pay-stall-advance", color: "#f7b103" },
+  { label: "Gallery", href: "/gallery", color: "#01c4e5" },
+];
+
 export default function Header() {
   const siteSettings = useSiteSettings();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -57,199 +108,83 @@ export default function Header() {
   };
 
   return (
-    <header
-      id="main-header"
-      className="sticky top-0 z-30 border-b border-white/30 bg-gradient-to-r from-[#110c41] via-[#110c41] to-[#110c41]/80 backdrop-blur-md"
-    >
+    <header id="main-header" className="relative z-30 bg-[#110c42]">
       <BrandMarquee />
       <div
         ref={menuRef}
-        className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-10 lg:py-4"
+        className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 px-4 py-3 sm:px-6 lg:px-10 lg:pb-0"
       >
         {/* LOGO */}
-        <div className="flex flex-shrink-0 items-center">
-          <Link href="/">
-            <img
-              src={siteSettings.logo_url || "/images/logo.jpeg"}
-              alt="Fusion The Era logo"
-              className="h-12 w-auto max-w-[220px] object-contain sm:h-14 sm:max-w-[280px]"
-            />
-          </Link>
-        </div>
+        <Link href="/" className="flex flex-shrink-0 items-center">
+          <img
+            src={siteSettings.logo_url || "/images/logo.jpeg"}
+            alt="Fusion The Era logo"
+            className="h-10 w-auto max-w-[200px] object-contain sm:h-14 sm:max-w-[280px]"
+          />
+        </Link>
 
-        {/* DESKTOP NAV */}
-        <nav className="hidden items-center gap-4 text-sm font-medium text-white lg:flex xl:gap-8">
-          <Link href="/" className="nav-link hover:text-brand-cyan">
-            Home
-          </Link>
-          {/* FUSION THE ERA DROPDOWN */}
-          <div className="group relative">
-            <Link
-              href="/"
-              className="nav-link inline-flex items-center gap-1 hover:text-brand-cyan"
-            >
-              Fusion The Era <span>▾</span>
-            </Link>
-            <div className="nav-dropdown invisible absolute left-0 top-full z-40 w-56 pt-2 opacity-0 transition duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              <div className="rounded-md border border-white/15 bg-[#191452] p-2 shadow-lg">
-                <Link
-                  href="/about"
-                  className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10"
-                >
-                  About Fusion The Era
-                </Link>
-                <Link
-                  href="/show"
-                  className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10"
-                >
-                  About The Show
-                </Link>
-                <Link
-                  href="/organizer"
-                  className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10"
-                >
-                  About Organiser
-                </Link>
-                <Link
-                  href="/trade"
-                  className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10"
-                >
-                  Trade Show Facts
-                </Link>
-                <Link
-                  href="/report"
-                  className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10"
-                >
-                  Post Show Report
-                </Link>
-                <Link
-                  href="/range"
-                  className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10"
-                >
-                  Product Range
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* VISITORS DROPDOWN */}
-          <div className="group relative">
-            {/* FIXED: was <a href="#featured"> */}
-            <Link
-              href="/whoshouldvisit"
-              className="nav-link inline-flex items-center gap-1 hover:text-brand-magenta"
-            >
-              Visitors <span>▾</span>
-            </Link>
-            <div className="nav-dropdown invisible absolute left-0 top-full z-40 w-52 pt-2 opacity-0 transition duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              <div className="rounded-md border border-white/15 bg-[#191452] p-2 shadow-lg">
-                <Link href="/whoshouldvisit" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Who Should Visit</Link>
-                <Link href="/benefits" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Benefits</Link>
-                <Link href="/comments" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Visitor Comments</Link>
-                <Link href="/visiting-hours" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Visiting Hours</Link>
-                <Link href="/visitor-facilities" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Visitor Facilities</Link>
-                <Link href="/travel-stay" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Travel &amp; Stay</Link>
-                <Link href="/reaching-the-venue" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Reaching The Venue</Link>
-              </div>
-            </div>
-          </div>
-
-          {/* EXHIBITORS DROPDOWN */}
-          <div className="group relative">
-            {/* FIXED: was <a href="#featured"> */}
-            <Link
-              href="/whoshouldexhibit"
-              className="nav-link inline-flex items-center gap-1 hover:text-brand-magenta"
-            >
-              Exhibitors <span>▾</span>
-            </Link>
-            <div className="nav-dropdown invisible absolute left-0 top-full z-40 w-52 pt-2 opacity-0 transition duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              <div className="rounded-md border border-white/15 bg-[#191452] p-2 shadow-lg">
-                <Link href="/whoshouldexhibit" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Who Should Exhibit?</Link>
-                <Link href="/exhibitorbenefits" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Benefits</Link>
-                <Link href="/exhibitorprofile" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Exhibitor Profile</Link>
-                <Link href="/exhibitorcomments" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Exhibitor Comments</Link>
-                <Link href="/exhibitorlist" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Exhibitors List</Link>
-                <Link href="/exhibitor-facilities" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Exhibitor Facilities</Link>
-                <Link href="/exhibitor-brochure" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Exhibitor Brochure</Link>
-                <Link href="/travel-stay" className="block rounded px-3 py-2 text-xs text-white hover:bg-white/10">Travel &amp; Stay</Link>
-              </div>
-            </div>
-          </div>
-
-          <Link href="/videos" className="nav-link hover:text-brand-amber">
-            Videos
-          </Link>
-          <Link href="/podcast" className="nav-link hover:text-brand-amber">
-            Podcast
-          </Link>
-
-          <Link href="/newsletter" className="nav-link hover:text-brand-amber">
-            Newsletter
-          </Link>
+        {/* ACTIONS */}
+        <div className="flex items-center gap-2 sm:gap-3">
           <Link
             href="/exhibitors-registration"
-            className="nav-link hover:text-brand-amber"
+            className="hidden rounded-lg border border-white/30 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#f7b103] hover:text-[#f7b103] lg:inline-flex"
           >
             Exhibitors Registration
           </Link>
           <Link
             href="/visitor-registration"
-            className="nav-link hover:text-brand-amber"
+            className="rounded-lg bg-[#dc2b23] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#c3211a] sm:px-4 sm:py-2.5 sm:text-sm"
           >
-            Visitor Registration
+            <span className="lg:hidden">Register</span>
+            <span className="hidden lg:inline">Visitor Registration</span>
           </Link>
-          <Link
-            href="/pay-stall-advance"
-            className="nav-link hover:text-brand-amber"
-          >
-            Pay Stall Advance
-          </Link>
-          <Link href="/gallery" className="nav-link hover:text-brand-amber">
-            Gallery
-          </Link>
-        </nav>
-
-        {/* HAMBURGER BUTTON */}
-        <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className={`inline-flex items-center justify-center rounded-md border border-white/40 bg-[#1b2560] px-3 py-2 text-white transition duration-300 hover:scale-105 lg:hidden ${mobileMenuOpen ? "rotate-90" : "rotate-0"}`}
+            className="inline-flex items-center justify-center rounded-lg border border-white/30 p-2 text-white transition-colors hover:bg-white/10 lg:hidden"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M18 6 6 18"></path>
-                <path d="m6 6 12 12"></path>
-              </svg>
-            ) : (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M3 6h18"></path>
-                <path d="M3 12h18"></path>
-                <path d="M3 18h18"></path>
-              </svg>
-            )}
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d={mobileMenuOpen ? "M18 6 6 18M6 6l12 12" : "M3 6h18M3 12h18M3 18h18"} />
+            </svg>
           </button>
         </div>
 
+        {/* DESKTOP NAV */}
+        <nav className="mt-3 hidden w-full items-center justify-between border-t border-white/10 text-sm font-medium text-white lg:flex">
+          {NAV.map((item) =>
+            item.children ? (
+              <div key={item.label} className="group relative py-3" style={{ "--nav-color": item.color } as React.CSSProperties}>
+                <Link href={item.href} className="nav-link inline-flex items-center gap-1.5">
+                  {item.label}
+                  <svg aria-hidden="true" className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="var(--nav-color)" strokeWidth="3">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </Link>
+                <div className="nav-dropdown invisible absolute left-0 top-full z-40 w-56 opacity-0 transition-[opacity,transform,visibility] duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="rounded-xl border-t-4 border-[var(--nav-color)] bg-white p-2 shadow-xl">
+                    {item.children.map(([label, href]) => (
+                      <Link key={href} href={href} className="block rounded-lg px-3 py-2 text-[13px] text-[#110c42] hover:bg-[#f4f1fb]">
+                        {label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div key={item.label} className="py-3" style={{ "--nav-color": item.color } as React.CSSProperties}>
+                <Link href={item.href} className="nav-link">
+                  {item.label}
+                </Link>
+              </div>
+            ),
+          )}
+        </nav>
+
         {/* MOBILE MENU */}
         {mobileMenuOpen && (
-          <nav className="mobile-menu max-h-[calc(100vh-76px)] w-full overflow-y-auto rounded-md border border-white/10 bg-[#0B1E5B]/95 p-3 text-sm font-medium text-white shadow-[0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl lg:hidden">
+          <nav className="mobile-menu mt-3 max-h-[calc(100vh-140px)] w-full overflow-y-auto rounded-md border border-white/10 bg-[#1b1458] p-3 text-sm font-medium text-white shadow-[0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl lg:hidden">
             <button
               onClick={() => handleMobileNav("/")}
               className="block w-full rounded px-2 py-2 text-left hover:bg-white/10"
@@ -422,6 +357,7 @@ export default function Header() {
           </nav>
         )}
       </div>
+      <div aria-hidden="true" className="brand-stripe h-1" />
     </header>
   );
 }

@@ -49,13 +49,13 @@ function ThankYouContent() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#5B9BD5] px-4 py-10 flex flex-col items-center justify-center">
+    <div className="min-h-screen w-full bg-[#110c42] px-4 py-10 flex flex-col items-center justify-center">
       <div className="w-full max-w-lg">
 
         {/* Header */}
         <div className="text-center mb-6">
           <h1 className="text-3xl font-bold text-white mb-1">{headings[type] ?? headings.general}</h1>
-          <div className="mt-2 h-1 w-24 rounded-full bg-[#f0b429] mx-auto" />
+          <div className="mt-2 h-1 w-24 rounded-full bg-[#f7b103] mx-auto" />
           <p className="mt-3 text-sm" style={{ color: "#dde6ff" }}>
             {subtexts[type] ?? subtexts.general}
           </p>
@@ -75,7 +75,7 @@ function ThankYouContent() {
                 style={{ width: 110, height: 110, border: "3px solid rgba(255,255,255,0.25)", background: "white" }}
               />
               <p className="text-white font-black text-xl tracking-widest">FUSION THE ERA</p>
-              <p className="font-bold text-lg tracking-widest mt-0.5" style={{ color: "#f0b429" }}>2027</p>
+              <p className="font-bold text-lg tracking-widest mt-0.5" style={{ color: "#f7b103" }}>2027</p>
               <div
                 className="mt-3 mx-auto rounded-full py-1.5 px-4 inline-block"
                 style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)" }}
@@ -204,8 +204,8 @@ function ThankYouContent() {
 export default function ThankYouPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#5B9BD5] flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-4 border-[#cae9ff] border-t-[#00509d] animate-spin" />
+      <div className="min-h-screen bg-[#110c42] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-4 border-[#cae9ff] border-t-[#110c42] animate-spin" />
       </div>
     }>
       <ThankYouContent />

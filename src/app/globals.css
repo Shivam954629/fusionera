@@ -46,7 +46,8 @@ html {
 }
 
 body {
-  overflow-x: hidden;
+  /* "clip", not "hidden": hidden turns body into a scroll box and breaks position: sticky */
+  overflow-x: clip;
 }
 
 img, video, canvas, svg {
@@ -67,7 +68,7 @@ img, video, canvas, svg {
   width: 100%;
   height: 2px;
   border-radius: 999px;
-  background: #e84030;
+  background: var(--nav-color, #e84030);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 240ms ease;
@@ -146,7 +147,7 @@ img, video, canvas, svg {
 }
 
 .mobile-submenu[open] .mobile-submenu-content {
-  max-height: 220px;
+  max-height: 440px;
   opacity: 1;
   transform: translateY(0);
 }
@@ -165,14 +166,26 @@ img, video, canvas, svg {
 
 .reveal-on-scroll.reveal-left { transform: translateX(-44px); }
 .reveal-on-scroll.reveal-right { transform: translateX(44px); }
-.reveal-on-scroll.reveal-zoom { transform: scale(0.94); }
+.reveal-on-scroll.reveal-zoom {
+  transform: perspective(1400px) translateY(60px) rotateX(14deg) scale(0.94);
+  transform-origin: 50% 0;
+}
 
 .reveal-on-scroll.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  /* none, so fixed overlays inside a revealed section are not trapped */
+  transform: none;
+}
+
+/* The six logo colours, in logo order */
+.brand-stripe {
+  background: linear-gradient(90deg,
+    #ed342c 0 16.66%, #f7b103 0 33.33%, #01c4e5 0 50%,
+    #fc2467 0 66.66%, #9a29bc 0 83.33%, #8d4efd 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; }
   html { scroll-behavior: auto; }
   .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
   .mobile-menu { animation: none; }

@@ -23,22 +23,21 @@ export default function VisitorFacilitiesPage() {
   return (
     <section
       id="VisitorFacilities"
-      className="w-full bg-[#5B9BD5] py-6 md:py-12 reveal-on-scroll reveal-zoom"
+      className="w-full bg-[#fffaf3] py-6 md:py-12 reveal-on-scroll reveal-zoom"
       data-reveal-delay="50"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="relative py-4 text-[#00509d] sm:py-6 md:py-8">
+        <div className="relative py-4 text-[#110c42] sm:py-6 md:py-8">
           <div className="w-fit">
-            <h2 className="text-2xl font-bold text-white md:text-3xl">
+            <h2 className="text-2xl font-bold text-[#110c42] md:text-3xl">
               Visitor Facilities
             </h2>
-            <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
           </div>
 
           {siteSettings.event_venue && (
             <p className="mt-4 text-left text-sm leading-6 text-black sm:text-base sm:leading-7">
               <span className="font-semibold">Venue:</span>{" "}
-              <span className="font-semibold text-white">
+              <span className="font-semibold text-[#110c42]">
                 {siteSettings.event_venue}
               </span>
             </p>
@@ -55,19 +54,18 @@ export default function VisitorFacilitiesPage() {
 
           <div className="mt-8">
             <div className="w-fit">
-              <h3 className="text-xl font-bold text-white md:text-2xl">
+              <h3 className="text-xl font-bold text-[#110c42] md:text-2xl">
                 Key Facilities
               </h3>
-              <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
             </div>
 
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {FACILITIES.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-xl border border-[#00509d]/15 bg-white/90 px-4 py-3 text-sm leading-6 text-[#00509d] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                  className="flex items-start gap-3 rounded-xl border border-[#110c42]/15 bg-white/90 px-4 py-3 text-sm leading-6 text-[#110c42] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                 >
-                  <span className="mt-1 flex-shrink-0 text-[#f0b429]">
+                  <span className="mt-1 flex-shrink-0 text-[#f7b103]">
                     ●
                   </span>
 

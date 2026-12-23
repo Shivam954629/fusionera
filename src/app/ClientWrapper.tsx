@@ -1,10 +1,12 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import TrackingPixels from "@/components/TrackingPixels";
+import { PageScene } from "@/components/ui/page-scene";
+import Preloader from "@/components/ui/preloader";
 
 export default function ClientWrapper({
   children,
@@ -13,6 +15,27 @@ export default function ClientWrapper({
 }>) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin") ?? false;
+
+  // Once per full page load: this wrapper stays mounted between pages.
+  const [loading, setLoading] = useState(true);
+  const loaded = useCallback(() => setLoading(false), []);
+
+  // The footer stays put and the page slides up off it. Only when the whole
+  // footer fits the screen: a taller one would have a part that never shows.
+  const footer = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState(false);
+  useEffect(() => {
+    const el = footer.current;
+    if (!el) return;
+    const fit = () => setPinned(el.offsetHeight <= window.innerHeight + 1);
+    const watch = new ResizeObserver(fit);
+    watch.observe(el);
+    window.addEventListener("resize", fit);
+    return () => {
+      watch.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, [isAdmin]);
 
   useEffect(() => {
     const timers = new Set<ReturnType<typeof setTimeout>>();
@@ -69,9 +92,18 @@ export default function ClientWrapper({
   return (
     <div id="app-shell">
       <TrackingPixels />
+      {loading && !isAdmin && !pathname?.startsWith("/badge") && <Preloader onComplete={loaded} />}
+      <div className="relative z-10 bg-[#f0f4f8] shadow-[0_24px_40px_rgba(7,5,30,0.45)]">
       {!isAdmin && <Header />}
+      {/* forms, passes and the home page keep their own layout */}
+      {!isAdmin && !/^\/($|badge|thank-you|visitor-registration|visitor-dashboard|exhibitors-registration)/.test(pathname ?? "/") && <PageScene />}
       {children}
-      {!isAdmin && <Footer />}
+      </div>
+      {!isAdmin && (
+        <div ref={footer} className={pinned ? "sticky bottom-0 z-0" : "relative z-0"}>
+          <Footer />
+        </div>
+      )}
       {!isAdmin && <WhatsAppFloat />}
     </div>
   );

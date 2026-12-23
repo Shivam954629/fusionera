@@ -38,13 +38,12 @@ export default function PodcastPage() {
     url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/)?.[1] ?? null;
 
   return (
-    <section className="w-full py-8 md:py-12 reveal-on-scroll reveal-zoom bg-[#5B9BD5]" data-reveal-delay="50">
+    <section className="w-full py-8 md:py-12 reveal-on-scroll reveal-zoom bg-[#fffaf3]" data-reveal-delay="50">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="relative grid gap-6 p-4 text-[#00509d] sm:p-6 md:p-8">
+        <div className="relative grid gap-6 p-4 text-[#110c42] sm:p-6 md:p-8">
           <div>
             <div className="mt-4 w-fit">
-              <h2 className="text-2xl font-bold md:text-3xl text-white">Podcasts</h2>
-              <div className="mt-2 h-1 w-full rounded-full bg-[#f0b429]" />
+              <h2 className="text-2xl font-bold md:text-3xl text-[#110c42]">Podcasts</h2>
             </div>
             <p className="mt-2 text-sm text-gray-600">
               Listen to insightful conversations from Fusion The Era
@@ -52,14 +51,14 @@ export default function PodcastPage() {
 
             {loading && (
               <div className="py-20 text-center">
-                <div className="w-9 h-9 border-4 border-[#cae9ff] border-t-[#00509d] rounded-full animate-spin mx-auto" />
+                <div className="w-9 h-9 border-4 border-[#cae9ff] border-t-[#110c42] rounded-full animate-spin mx-auto" />
               </div>
             )}
 
             {!loading && error && (
               <div className="py-20 text-center text-gray-600">
                 <p>{error}</p>
-                <button onClick={() => { setLoading(true); loadPodcasts(); }} className="mt-4 px-6 py-2.5 text-sm font-semibold text-white rounded" style={{ background: "#00509d" }}>
+                <button onClick={() => { setLoading(true); loadPodcasts(); }} className="mt-4 px-6 py-2.5 text-sm font-semibold text-white rounded" style={{ background: "#110c42" }}>
                   Try Again
                 </button>
               </div>
@@ -78,7 +77,7 @@ export default function PodcastPage() {
                   const ytId = getYouTubeId(p.url);
                   const isPlaying = playingId === p.id;
                   return (
-                    <div key={p.id} className="overflow-hidden rounded-xl bg-white shadow-sm" style={{ border: "1px solid rgba(0,80,157,0.15)" }}>
+                    <div key={p.id} className="overflow-hidden rounded-xl bg-white shadow-sm" style={{ border: "1px solid rgba(17,12,66,0.15)" }}>
                       <div className="flex flex-col md:flex-row">
                         <div className="md:w-56 flex-shrink-0" style={{ background: "#f0f4f8" }}>
                           {ytId ? (
@@ -92,10 +91,10 @@ export default function PodcastPage() {
                         </div>
                         <div className="flex-1 p-5 flex flex-col justify-between">
                           <div>
-                            <span className="text-[10px] px-2 py-0.5 rounded text-white font-bold uppercase tracking-wider" style={{ background: "#00509d" }}>
+                            <span className="text-[10px] px-2 py-0.5 rounded text-white font-bold uppercase tracking-wider" style={{ background: "#110c42" }}>
                               {p.platform}
                             </span>
-                            <h3 className="font-bold text-base mt-2 text-[#00509d]">{p.title}</h3>
+                            <h3 className="font-bold text-base mt-2 text-[#110c42]">{p.title}</h3>
                             {p.description && <p className="text-sm mt-1 text-gray-500">{p.description}</p>}
                           </div>
                           <div className="mt-4">
@@ -108,8 +107,8 @@ export default function PodcastPage() {
                               </div>
                             ) : (
                               <div className="flex gap-3">
-                                <button onClick={() => setPlayingId(p.id)} className="px-5 py-2 rounded text-white text-sm font-semibold" style={{ background: "#00509d" }}>▶ Play</button>
-                                <a href={p.url} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded text-sm font-medium text-[#00509d]" style={{ border: "1px solid rgba(0,80,157,0.2)" }}>Open ↗</a>
+                                <button onClick={() => setPlayingId(p.id)} className="px-5 py-2 rounded text-white text-sm font-semibold" style={{ background: "#110c42" }}>▶ Play</button>
+                                <a href={p.url} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded text-sm font-medium text-[#110c42]" style={{ border: "1px solid rgba(17,12,66,0.2)" }}>Open ↗</a>
                               </div>
                             )}
                           </div>
