@@ -1,5 +1,7 @@
 "use client";
 
+const TILE_COLORS = ["#ed342c", "#f7b103", "#01c4e5", "#fc2467", "#9a29bc", "#8d4efd"];
+
 const brands = [
   "Houseware", "HORECA Ware", "Stainless Steel", "Home Appliances",
   "Cookware", "Tableware", "Plastic Ware", "Brass & Silver",
@@ -8,11 +10,10 @@ const brands = [
   "Gifts & Handicrafts", "Home Furniture",
 ];
 
-const TILE_COLORS = ["#ed342c", "#f7b103", "#01c4e5", "#fc2467", "#9a29bc", "#8d4efd"];
 
 export default function BrandMarquee() {
   return (
-    <div className="w-full overflow-hidden border-b border-white/10 bg-[#0b0730] py-3">
+    <div className="w-full overflow-hidden border-b border-white/10 bg-[#232326] py-2.5">
       <style>{`
         @keyframes marquee {
           0%   { transform: translateX(0); }
@@ -26,9 +27,9 @@ export default function BrandMarquee() {
         {[...brands, ...brands].map((brand, i) => (
           <span
             key={i}
-            className="inline-flex select-none items-center gap-3 px-6 text-base font-semibold text-white/85"
+            className="inline-flex select-none items-center gap-3 px-6 text-xs font-medium uppercase tracking-[0.16em] text-zinc-400"
           >
-            <span aria-hidden="true" className="inline-block h-3.5 w-3.5 shrink-0 rounded-tl-full" style={{ background: TILE_COLORS[i % brands.length % TILE_COLORS.length] }} />
+            <span aria-hidden="true" className="inline-block h-1.5 w-1.5 shrink-0 rotate-45" style={{ background: TILE_COLORS[(i % brands.length) % TILE_COLORS.length] }} />
             {brand}
           </span>
         ))}

@@ -1,14 +1,12 @@
 "use client";
 
-/* The six product categories. Words on one side, the photo standing in 3D on
-   the other. Only the current category is ever on screen: the last one is
-   gone at once and the next one comes in from the distance. */
+/* The six product categories. The next photo is drawn up over the last like
+   a curtain and settles from a slight zoom, while the words change beside it. */
 
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { display } from "@/components/displayFont";
 
-const NAVY = "#110c42";
 const img = (name: string) => `/images/catalogue/${name}.jpg`;
 
 const STATIONS = [
@@ -16,43 +14,43 @@ const STATIONS = [
     title: "House Ware",
     items: ["Tableware", "Kitchenware", "Dining Collections", "Lifestyle Accessories"],
     photo: "houseware-1",
-    bg: "#fffaf3",
-    fg: NAVY,
+    bg: "#f6f1e9",
+    fg: "#161618",
   },
   {
     title: "Horeca",
     items: ["Guest Comfort", "Hospitality Furnishings", "Hotel Linen", "Professional Dining"],
     photo: "horeca-2",
-    bg: "#b8231d",
-    fg: "#ffffff",
+    bg: "#161618",
+    fg: "#f6f1e9",
   },
   {
     title: "Stainless Steel",
     items: ["Serving", "Storage", "Utility Accessories", "Kitchen Essentials"],
     photo: "stainless-steel",
-    bg: "#01c4e5",
-    fg: NAVY,
+    bg: "#e7e9ea",
+    fg: "#161618",
   },
   {
     title: "Home Appliances",
     items: ["Food Preparation", "Kitchen Electronics", "Utility Devices", "Convenience Products"],
     photo: "cooking-range",
-    bg: "#f7b103",
-    fg: NAVY,
+    bg: "#3a1620",
+    fg: "#f9ece4",
   },
   {
     title: "Brass & Silver",
     items: ["Traditional Décor", "Premium Serveware", "Spiritual Essentials", "Designer Metal Collections"],
     photo: "brass-hotpots",
-    bg: "#671682",
-    fg: "#ffffff",
+    bg: "#ece3d2",
+    fg: "#161618",
   },
   {
     title: "Home Décor",
     items: ["Wall Art & Clocks", "Carpets & Rugs", "Decorative Lights", "Mirrors & Candles"],
     photo: "vases",
-    bg: "#c01850",
-    fg: "#ffffff",
+    bg: "#14262b",
+    fg: "#eef4f3",
   },
 ];
 
@@ -60,59 +58,32 @@ type Station = (typeof STATIONS)[number];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-function Slide({ station: s, index }: { station: Station; index: number }) {
-  const side = index % 2 === 0 ? 1 : -1; // 1: photo on the right
-  const rise = {
-    hidden: { opacity: 0, y: 28 },
-    shown: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
-  };
-  return (
-    <motion.div
-      className={`absolute inset-0 flex flex-col items-center justify-center gap-4 px-5 md:gap-[5vw] md:px-[6vw] ${
-        side === 1 ? "md:flex-row-reverse" : "md:flex-row"
-      }`}
-      style={{ color: s.fg, perspective: 1100 }}
-      initial="hidden"
-      animate="shown"
-      variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.05 } } }}
-    >
-      {/* THE PHOTO */}
-      <motion.div
-        className="h-[34%] w-full shrink-0 md:h-[78%] md:w-[48%]"
-        variants={{
-          hidden: { opacity: 0, z: -700, rotateY: side * -34 },
-          shown: { opacity: 1, z: 0, rotateY: side * -11, transition: { duration: 0.8, ease: EASE } },
-        }}
-      >
-        <img
-          src={img(s.photo)}
-          alt={s.title}
-          className="h-full w-full object-cover shadow-2xl"
-          style={{ borderRadius: side === 1 ? "110px 0 0 0" : "0 110px 0 0" }}
-        />
-      </motion.div>
+// Phones stack the words over a photo that takes whatever height is left; wide
+// or sideways screens put them next to each other.
+const ROW = "flex h-full w-full flex-col-reverse justify-center gap-5 px-5 pb-6 pt-24 max-md:landscape:flex-row-reverse max-md:landscape:items-center max-md:landscape:pt-20 md:flex-row md:items-center md:gap-[5vw] md:px-[7vw] md:py-16";
+const FRAME = "relative min-h-0 w-full flex-1 overflow-hidden rounded-3xl max-md:landscape:h-full max-md:landscape:w-1/2 max-md:landscape:flex-none md:h-[72%] md:w-[50%] md:flex-none";
+const photo = (s: Station) => `/images/catalogue/${s.photo}.jpg`;
 
-      {/* THE WORDS */}
-      <motion.div className="w-full md:flex-1">
-        <motion.h2 variants={rise} className={`${display.className} text-4xl leading-none lg:text-6xl`}>
-          {s.title}
-        </motion.h2>
-        <motion.p variants={rise} className="mt-4 max-w-md text-base font-medium leading-7 lg:text-lg">
-          {s.items.join(" · ")}
-        </motion.p>
-        <motion.div variants={rise}>
-          <a
-            href="/range"
-            className="group mt-8 inline-flex items-center gap-5 rounded-full py-2 pl-7 pr-2 text-base font-semibold shadow-[0_14px_30px_-12px_rgba(0,0,0,0.45)] transition-transform hover:-translate-y-0.5"
-            style={{ background: s.fg, color: s.bg }}
-          >
-            Product range
-            <span className="flex h-11 w-11 items-center justify-center rounded-full text-xl transition-transform group-hover:translate-x-1" style={{ background: s.bg, color: s.fg }} aria-hidden="true">
-              →
-            </span>
-          </a>
-        </motion.div>
-      </motion.div>
+function Words({ station: s }: { station: Station }) {
+  return (
+    <>
+      <h2 className={`${display.className} text-3xl leading-none min-[380px]:text-4xl lg:text-6xl`}>{s.title}</h2>
+      <p className="mt-3 max-w-md text-[15px] font-medium leading-6 sm:text-base sm:leading-7 lg:mt-4 lg:text-lg">{s.items.join(" · ")}</p>
+      <a href="/range" className="group mt-4 inline-flex items-center gap-3 rounded-full border border-current px-6 py-2.5 md:mt-8 md:px-7 md:py-3 font-semibold">
+        Product range
+        <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+      </a>
+    </>
+  );
+}
+
+/* t runs from 0 to the last index; photo `index` is drawn up between index - 1 and index */
+function Curtain({ station: s, index, t }: { station: Station; index: number; t: MotionValue<number> }) {
+  const clip = useTransform(t, [index - 1, index], ["inset(100% 0% 0% 0%)", "inset(0% 0% 0% 0%)"]);
+  const scale = useTransform(t, [index - 1, index], [1.25, 1]);
+  return (
+    <motion.div className="absolute inset-0" style={{ clipPath: index === 0 ? "none" : clip }}>
+      <motion.img src={photo(s)} alt={s.title} className="h-full w-full object-cover" style={{ scale: index === 0 ? 1 : scale }} />
     </motion.div>
   );
 }
@@ -123,32 +94,54 @@ export function CategoryFlight() {
   const [active, setActive] = useState(0);
 
   const { scrollYProgress } = useScroll({ target: segment, offset: ["start start", "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setActive(Math.min(STATIONS.length - 1, Math.max(0, Math.floor(p * STATIONS.length))));
-  });
+  const t = useTransform(scrollYProgress, [0, 1], [0, STATIONS.length - 1]);
+  useMotionValueEvent(t, "change", (v) => setActive(Math.round(v)));
 
   if (calm) {
     return (
       <section>
-        {STATIONS.map((s, i) => (
-          <div key={s.title} className="relative min-h-[640px]" style={{ background: s.bg }}>
-            <Slide station={s} index={i} />
+        {STATIONS.map((s) => (
+          <div key={s.title} className="h-[640px]" style={{ background: s.bg, color: s.fg }}>
+            <div className={ROW}>
+              <div className={FRAME}>
+                <img src={photo(s)} alt={s.title} className="h-full w-full object-cover" />
+              </div>
+              <div className="w-full max-md:landscape:flex-1 md:flex-1">
+                <Words station={s} />
+              </div>
+            </div>
           </div>
         ))}
       </section>
     );
   }
 
+  const station = STATIONS[active];
+
   return (
-    <section ref={segment} className="relative" style={{ height: `${STATIONS.length * 90 + 100}svh` }}>
+    <section ref={segment} className="relative" style={{ height: `${STATIONS.length * 100}svh` }}>
       <motion.div
-        className="sticky top-0 w-full overflow-hidden"
-        style={{ height: "100svh" }}
+        className="sticky top-0 h-[100lvh] w-full overflow-hidden"
         initial={false}
-        animate={{ backgroundColor: STATIONS[active].bg }}
+        animate={{ backgroundColor: station.bg, color: station.fg }}
         transition={{ duration: 0.45 }}
       >
-        <Slide key={active} station={STATIONS[active]} index={active} />
+        <div className={`${ROW} !h-[100dvh]`}>
+          <div className={FRAME}>
+            {STATIONS.map((s, i) => (
+              <Curtain key={s.title} station={s} index={i} t={t} />
+            ))}
+          </div>
+          <motion.div
+            key={active}
+            className="w-full max-md:landscape:flex-1 md:flex-1"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: EASE }}
+          >
+            <Words station={station} />
+          </motion.div>
+        </div>
       </motion.div>
     </section>
   );

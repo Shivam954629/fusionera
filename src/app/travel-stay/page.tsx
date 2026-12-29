@@ -19,9 +19,9 @@ const TRAVEL_POINTS = [
 ];
 
 const STAY_POINTS = [
-  "Hotel Samrat, Chanakyapuri — Luxury stay",
-  "The Ashok, Chanakyapuri — Premium stay",
-  "Hotel Janpath, Connaught Place — Business stay",
+  "Hotel Samrat, Chanakyapuri: Luxury stay",
+  "The Ashok, Chanakyapuri: Premium stay",
+  "Hotel Janpath, Connaught Place: Business stay",
   "Budget hotels near Pragati Maidan / ITO",
 ];
 

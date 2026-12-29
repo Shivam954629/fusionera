@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import TrackingPixels from "@/components/TrackingPixels";
-import { PageScene } from "@/components/ui/page-scene";
+import { PageShell } from "@/components/ui/page-shell";
 import Preloader from "@/components/ui/preloader";
 
 export default function ClientWrapper({
@@ -96,8 +96,11 @@ export default function ClientWrapper({
       <div className="relative z-10 bg-[#f0f4f8] shadow-[0_24px_40px_rgba(7,5,30,0.45)]">
       {!isAdmin && <Header />}
       {/* forms, passes and the home page keep their own layout */}
-      {!isAdmin && !/^\/($|badge|thank-you|visitor-registration|visitor-dashboard|exhibitors-registration)/.test(pathname ?? "/") && <PageScene />}
-      {children}
+      {!isAdmin && !/^\/($|badge|thank-you|visitor-registration|visitor-dashboard|exhibitors-registration)/.test(pathname ?? "/") ? (
+        <PageShell path={pathname ?? ""}>{children}</PageShell>
+      ) : (
+        children
+      )}
       </div>
       {!isAdmin && (
         <div ref={footer} className={pinned ? "sticky bottom-0 z-0" : "relative z-0"}>

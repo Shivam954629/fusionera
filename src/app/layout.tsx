@@ -10,11 +10,11 @@ const BASE_URL = "https://www.fusiontheera.com";
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Fusion The Era 2027 — India's Premier Houseware & Home Products B2B Trade Show",
+    default: "Fusion The Era 2027 | India's Premier Houseware & Home Products B2B Trade Show",
     template: "%s | Fusion The Era 2027",
   },
   description:
-    "Fusion The Era 2027 — India's leading B2B trade exhibition for houseware, kitchenware, home décor, HORECA ware, stainless steel & lifestyle products. June 19 - 21, 2027 | Bharat Mandapam, Pragati Maidan, New Delhi.",
+    "Fusion The Era 2027 | India's leading B2B trade exhibition for houseware, kitchenware, home décor, HORECA ware, stainless steel & lifestyle products. June 19 - 21, 2027 | Bharat Mandapam, Pragati Maidan, New Delhi.",
   keywords: [
     "houseware exhibition India",
     "home products trade show",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: BASE_URL,
     siteName: "Fusion The Era 2027",
-    title: "Fusion The Era 2027 — India's Premier Houseware & Home Products B2B Trade Show",
+    title: "Fusion The Era 2027 | India's Premier Houseware & Home Products B2B Trade Show",
     description:
       "India's leading B2B trade exhibition for houseware, kitchenware, home décor, HORECA ware, stainless steel & lifestyle products. June 19 - 21, 2027 | Bharat Mandapam, New Delhi.",
     images: [
@@ -50,13 +50,13 @@ export const metadata: Metadata = {
         url: "/images/logo.jpeg",
         width: 1200,
         height: 630,
-        alt: "Fusion The Era 2027 — B2B Trade Show, Bharat Mandapam, New Delhi",
+        alt: "Fusion The Era 2027 | B2B Trade Show, Bharat Mandapam, New Delhi",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fusion The Era 2027 — India's Premier Houseware & Home Products B2B Trade Show",
+    title: "Fusion The Era 2027 | India's Premier Houseware & Home Products B2B Trade Show",
     description:
       "India's leading B2B trade exhibition for houseware, kitchenware, home décor, HORECA ware & lifestyle products. June 19 - 21, 2027 | Bharat Mandapam, New Delhi.",
     images: ["/images/logo.jpeg"],

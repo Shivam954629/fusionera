@@ -251,3 +251,39 @@ p {
   word-break: normal;
   hyphens: none;
 }
+
+/* ---------- inner pages (see components/ui/page-shell.tsx) ----------
+   Each page still ships its own section, padding and heading; the shell
+   provides those, so they are flattened here. */
+.page-shell .page-body section { background: transparent; padding: 0; min-height: 0 !important; }
+.page-shell .page-body section > div { max-width: none; margin: 0; padding: 0; }
+.page-shell .page-body section > div > div { padding: 0; }
+.page-shell .page-body h2:first-of-type { display: none; }
+.page-shell .page-body h2:first-of-type + *,
+.page-shell .page-body .w-fit:has(> h2) + * { margin-top: 0; }
+.page-shell .page-body h3,
+.page-shell .page-body h4 { font-family: var(--display), Georgia, serif; }
+
+.page-shell .page-body p,
+.page-shell .page-body li { text-align: left; }
+
+/* long reading: a comfortable measure, a larger opening paragraph */
+.page-shell .page-body section:not(:has(form, table, .grid)) { max-width: 50rem; }
+.page-shell .page-body section:not(:has(form, table, .grid)) p { font-size: 1.0625rem; line-height: 1.9; color: #3f3f46; }
+.page-shell .page-body section:not(:has(form, table, .grid)) p:first-of-type { font-size: 1.35rem; line-height: 1.7; color: #161618; }
+
+/* lists become ruled rows with a small brand-colour marker */
+.page-shell .page-body section:not(:has(form, table, .grid)) ul { list-style: none; padding: 0; margin-block: 1.5rem; }
+.page-shell .page-body section:not(:has(form, table, .grid)) li { position: relative; padding: 1rem 0 1rem 2rem; border-top: 1px solid rgb(0 0 0 / 0.1); line-height: 1.75; color: #3f3f46; }
+.page-shell .page-body section:not(:has(form, table, .grid)) li::before { content: ""; position: absolute; left: 0; top: 1.55rem; width: 0.6rem; height: 0.6rem; border-top-left-radius: 100%; background: #ed342c; }
+.page-shell .page-body li:nth-child(5n+2)::before { background: #f7b103 !important; }
+.page-shell .page-body li:nth-child(5n+3)::before { background: #01c4e5 !important; }
+.page-shell .page-body li:nth-child(5n+4)::before { background: #fc2467 !important; }
+.page-shell .page-body li:nth-child(5n)::before { background: #8d4efd !important; }
+
+/* black and grey in place of the navy */
+.page-shell .text-\[\#110c42\], .page-shell .text-\[\#1a1464\] { color: #161618; }
+.page-shell .bg-\[\#110c42\], .page-shell .bg-\[\#1a1464\] { background-color: #161618; }
+
+.page-shell aside nav { scrollbar-width: none; }
+.page-shell aside nav::-webkit-scrollbar { display: none; }

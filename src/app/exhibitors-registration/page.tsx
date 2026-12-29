@@ -584,7 +584,7 @@ const PARTICIPATION_MODES = [
 const BOOTH_TYPES = [
   {
     value: "buildup",
-    label: "Built-up Booth (Min. 9 sq. mtrs.) — Ready Booth",
+    label: "Built-up Booth (Min. 9 sq. mtrs.): Ready Booth",
   },
   { value: "rawspace", label: "Raw Space (Min. 18 sq. mtrs.)" },
 ];
@@ -592,7 +592,7 @@ const OPENING_OPTIONS = [
   "One Side",
   "Two Side (Min. 36 sq. mtrs.)",
   "Three Side (Min. 54 sq. mtrs.)",
-  "Island position (Min. 150 sq. mtrs.) — Prices on case-to-case basis",
+  "Island position (Min. 150 sq. mtrs.): Prices on case-to-case basis",
 ];
 const PRODUCT_CATEGORIES = [
   "Houseware",

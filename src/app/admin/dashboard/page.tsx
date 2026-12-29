@@ -1396,7 +1396,7 @@ export default function AdminDashboard() {
               {/* Gate Entry — Day-wise counts */}
               <div className="overflow-hidden rounded-2xl border border-[#e0e4f0] bg-white shadow-sm">
                 <div className="flex items-center justify-between px-5 py-4 border-b border-[#e0e4f0]">
-                  <h3 className="font-bold text-gray-900">🎟️ Gate Entries — Day Wise</h3>
+                  <h3 className="font-bold text-gray-900">🎟️ Gate Entries: Day Wise</h3>
                   <a href="/admin/scanner" className="text-xs text-[#1a1464] hover:opacity-80 font-medium">Open Scanner →</a>
                 </div>
                 <div className="p-4 grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -1465,14 +1465,14 @@ export default function AdminDashboard() {
                             className={`border-t border-gray-200 ${v.is_blocked ? "bg-red-50" : "bg-white hover:bg-gray-50"}`}
                           >
                             <td className="py-3 px-4 font-medium text-gray-900">
-                              {v.full_name || (v.phone_number?.includes("@") ? "—" : v.phone_number) || "—"}
+                              {v.full_name || (v.phone_number?.includes("@") ? "-" : v.phone_number) || "-"}
                             </td>
                             <td className="py-3 px-4 text-gray-600 text-xs">
                               {/* International visitors have email stored in phone_number */}
-                              {v.phone_number?.includes("@") ? "—" : v.phone_number}
+                              {v.phone_number?.includes("@") ? "-" : v.phone_number}
                             </td>
                             <td className="py-3 px-4 text-gray-500 text-xs">
-                              {v.email || (v.phone_number?.includes("@") ? v.phone_number : "—")}
+                              {v.email || (v.phone_number?.includes("@") ? v.phone_number : "-")}
                             </td>
                             <td className="py-3 px-4">
                               <span
@@ -1609,11 +1609,11 @@ export default function AdminDashboard() {
                               {(page - 1) * PER_PAGE + i + 1}
                             </td>
                             <td className="py-3.5 px-4 font-semibold text-gray-900">
-                              {v.full_name || (v.phone_number?.includes("@") ? "—" : v.phone_number) || "—"}
+                              {v.full_name || (v.phone_number?.includes("@") ? "-" : v.phone_number) || "-"}
                             </td>
                             <td className="py-3.5 px-4">
                               {v.phone_number?.includes("@") ? (
-                                <span className="text-gray-400 text-xs">—</span>
+                                <span className="text-gray-400 text-xs">-</span>
                               ) : (
                                 <a
                                   href={`tel:${v.phone_number}`}
@@ -1624,7 +1624,7 @@ export default function AdminDashboard() {
                               )}
                             </td>
                             <td className="py-3.5 px-4 text-gray-500 text-xs">
-                              {v.email || (v.phone_number?.includes("@") ? v.phone_number : "—")}
+                              {v.email || (v.phone_number?.includes("@") ? v.phone_number : "-")}
                             </td>
                             <td className="py-3.5 px-4">
                               <span
@@ -1767,7 +1767,7 @@ export default function AdminDashboard() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
                             <h3 className="text-gray-900 font-bold text-base">
-                              {e.company_name || "—"}
+                              {e.company_name || "-"}
                             </h3>
                             <span
                               className={`text-xs px-2.5 py-0.5 rounded-full font-medium capitalize ${statusColor(e.status)}`}
@@ -1777,22 +1777,22 @@ export default function AdminDashboard() {
                           </div>
                           <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 text-sm">
                             <span className="text-gray-600">
-                              👤 {e.contact_name || "—"}
+                              👤 {e.contact_name || "-"}
                             </span>
                             <span className="text-gray-600">
-                              📞 {e.phone || "—"}
+                              📞 {e.phone || "-"}
                             </span>
                             <span className="text-gray-600">
-                              📧 {e.email || "—"}
+                              📧 {e.email || "-"}
                             </span>
                             <span className="text-gray-600">
-                              🏙️ {e.city || "—"}
+                              🏙️ {e.city || "-"}
                             </span>
                             <span className="text-gray-600">
-                              📦 {e.product_category || "—"}
+                              📦 {e.product_category || "-"}
                             </span>
                             <span className="text-gray-600">
-                              🏷️ {e.stall_type || "—"}
+                              🏷️ {e.stall_type || "-"}
                             </span>
                           </div>
                           {e.message && (
@@ -1914,8 +1914,8 @@ export default function AdminDashboard() {
                     </div>
                     <span className="text-sm font-medium text-gray-900">
                       {nlPublished
-                        ? "Published — visible to visitors"
-                        : "Unpublished — hidden from visitors"}
+                        ? "Published: visible to visitors"
+                        : "Unpublished: hidden from visitors"}
                     </span>
                   </div>
                   <button
@@ -2321,7 +2321,7 @@ export default function AdminDashboard() {
                       />
                       <div className="p-2">
                         <p className="text-gray-900 text-xs font-semibold truncate">
-                          {img.title || "—"}
+                          {img.title || "-"}
                         </p>
                         <div className="flex items-center justify-between mt-1">
                           <span className="text-xs text-gray-500 capitalize">

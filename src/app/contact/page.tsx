@@ -12,7 +12,7 @@ export default function ContactPage() {
 
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="p-5 rounded-xl bg-white" style={{ border: "1px solid rgba(17,12,66,0.15)" }}>
-                <p className="text-xs font-bold uppercase tracking-wider mb-3 text-[#110c42]">Head Office — Delhi</p>
+                <p className="text-xs font-bold uppercase tracking-wider mb-3 text-[#110c42]">Head Office, Delhi</p>
                 <p className="font-bold text-sm text-[#110c42]">Mr. Pawan Singh</p>
                 <p className="text-sm text-gray-500 mt-0.5">V-Tech Innovation Services</p>
                 <p className="text-sm text-gray-500 leading-6">Ghaziabad, U.P. 201014</p>
@@ -38,7 +38,7 @@ export default function ContactPage() {
               <div className="p-5 rounded-xl bg-white" style={{ border: "1px solid rgba(17,12,66,0.15)" }}>
                 <p className="text-xs font-bold uppercase tracking-wider mb-3 text-[#110c42]">Venue</p>
                 <p className="font-semibold text-sm text-[#110c42]">Bharat Mandapam</p>
-                <p className="text-sm text-gray-500 mt-1 leading-6">Pragati Maidan, New Delhi — 110001</p>
+                <p className="text-sm text-gray-500 mt-1 leading-6">Pragati Maidan, New Delhi - 110001</p>
                 <p className="text-sm font-medium mt-2 text-[#110c42]">June 19 - 21, 2027</p>
               </div>
             </div>

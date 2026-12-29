@@ -5,6 +5,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useSiteSettings } from "@/lib/useSiteSettings";
 import BrandMarquee from "@/components/BrandMarquee";
+import headerLogo from "../../public/images/logo-transparent.png";
 
 const NAV: { label: string; href: string; color: string; children?: [string, string][] }[] = [
   { label: "Home", href: "/", color: "#ed342c" },
@@ -91,6 +92,42 @@ export default function Header() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [mobileMenuOpen]);
 
+  // Sticky, but not all of it: the category strip (and on desktop the logo row)
+  // scrolls away and the rest stays. A small logo joins the menu once it does.
+  const headerRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const [hide, setHide] = useState(0);
+  const [stuck, setStuck] = useState(false);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const measure = () => {
+      const nav = navRef.current;
+      const row = header.children[1] as HTMLElement;
+      const next = nav?.offsetParent ? nav.offsetTop : row.offsetTop;
+      setHide(next);
+      setStuck(window.scrollY >= next && next > 0);
+    };
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(header);
+    window.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      watch.disconnect();
+      window.removeEventListener("scroll", measure);
+    };
+  }, []);
+
+  // A clicked link keeps focus, and the pointer is still over the menu, so CSS
+  // alone would leave the dropdown open on the new page. Close it until the
+  // pointer or focus moves away.
+  const [closed, setClosed] = useState<string | null>(null);
+  const dropFocus = (inside: HTMLElement) => {
+    const el = document.activeElement;
+    if (el instanceof HTMLElement && inside.contains(el)) el.blur();
+  };
+
   const handleMobileNav = (href: string) => {
     setMobileMenuOpen(false);
     if (href.startsWith("#")) {
@@ -108,18 +145,22 @@ export default function Header() {
   };
 
   return (
-    <header id="main-header" className="relative z-30 bg-[#110c42]">
+    <header ref={headerRef} id="main-header" style={{ top: -hide }} className="sticky z-40 border-b border-white/10 bg-gradient-to-b from-[#161618] to-[#0a0a0b]">
       <BrandMarquee />
       <div
         ref={menuRef}
-        className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 px-4 py-3 sm:px-6 lg:px-10 lg:pb-0"
+        className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-3 px-4 py-3 sm:px-6 [@media(max-height:500px)]:py-2 lg:px-10 lg:pb-0"
       >
         {/* LOGO */}
         <Link href="/" className="flex flex-shrink-0 items-center">
           <img
-            src={siteSettings.logo_url || "/images/logo.jpeg"}
+            src={
+              !siteSettings.logo_url || siteSettings.logo_url === "/images/logo.jpeg"
+                ? headerLogo.src
+                : siteSettings.logo_url
+            }
             alt="Fusion The Era logo"
-            className="h-10 w-auto max-w-[200px] object-contain sm:h-14 sm:max-w-[280px]"
+            className="h-9 w-auto max-w-[200px] object-contain min-[380px]:h-11 sm:h-16 sm:max-w-[300px] [@media(max-height:500px)]:!h-9"
           />
         </Link>
 
@@ -127,13 +168,13 @@ export default function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
             href="/exhibitors-registration"
-            className="hidden rounded-lg border border-white/30 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#f7b103] hover:text-[#f7b103] lg:inline-flex"
+            className="hidden rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-[#f7b103] hover:text-[#f7b103] lg:inline-flex"
           >
             Exhibitors Registration
           </Link>
           <Link
             href="/visitor-registration"
-            className="rounded-lg bg-[#dc2b23] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#c3211a] sm:px-4 sm:py-2.5 sm:text-sm"
+            className="rounded-full bg-[#dc2b23] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#f0372e] sm:px-5 sm:py-2.5 sm:text-sm"
           >
             <span className="lg:hidden">Register</span>
             <span className="hidden lg:inline">Visitor Registration</span>
@@ -152,20 +193,39 @@ export default function Header() {
         </div>
 
         {/* DESKTOP NAV */}
-        <nav className="mt-3 hidden w-full items-center justify-between border-t border-white/10 text-sm font-medium text-white lg:flex">
+        <nav ref={navRef} className="mt-3 hidden w-full items-center justify-between border-t border-white/[0.08] text-[13.5px] font-medium tracking-wide text-zinc-400 lg:flex [&_.nav-link:hover]:text-white [&_.nav-link:focus-visible]:text-white">
+          {stuck && (
+            <Link href="/" aria-label="Fusion The Era home" className="flex shrink-0 items-center">
+              <img src={headerLogo.src} alt="" className="h-6 w-auto" />
+            </Link>
+          )}
           {NAV.map((item) =>
             item.children ? (
-              <div key={item.label} className="group relative py-3" style={{ "--nav-color": item.color } as React.CSSProperties}>
+              <div
+                key={item.label}
+                className="group relative py-3.5"
+                style={{ "--nav-color": item.color } as React.CSSProperties}
+                onClick={(e) => {
+                  if (!(e.target as HTMLElement).closest("a")) return;
+                  setClosed(item.label);
+                  dropFocus(e.currentTarget);
+                }}
+                onMouseLeave={(e) => {
+                  setClosed(null);
+                  dropFocus(e.currentTarget);
+                }}
+                onFocus={() => setClosed(null)}
+              >
                 <Link href={item.href} className="nav-link inline-flex items-center gap-1.5">
                   {item.label}
                   <svg aria-hidden="true" className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="var(--nav-color)" strokeWidth="3">
                     <path d="m6 9 6 6 6-6" />
                   </svg>
                 </Link>
-                <div className="nav-dropdown invisible absolute left-0 top-full z-40 w-56 opacity-0 transition-[opacity,transform,visibility] duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <div className="rounded-xl border-t-4 border-[var(--nav-color)] bg-white p-2 shadow-xl">
+                <div className={`${closed === item.label ? "!invisible" : ""} nav-dropdown invisible absolute left-0 top-full z-40 w-56 opacity-0 transition-[opacity,transform,visibility] duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100`}>
+                  <div className="rounded-xl border border-white/10 border-t-2 border-t-[var(--nav-color)] bg-[#161618] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
                     {item.children.map(([label, href]) => (
-                      <Link key={href} href={href} className="block rounded-lg px-3 py-2 text-[13px] text-[#110c42] hover:bg-[#f4f1fb]">
+                      <Link key={href} href={href} className="block rounded-lg px-3 py-2 text-[13px] text-zinc-400 transition-colors hover:bg-white/[0.07] hover:text-white">
                         {label}
                       </Link>
                     ))}
@@ -173,7 +233,7 @@ export default function Header() {
                 </div>
               </div>
             ) : (
-              <div key={item.label} className="py-3" style={{ "--nav-color": item.color } as React.CSSProperties}>
+              <div key={item.label} className="py-3.5" style={{ "--nav-color": item.color } as React.CSSProperties}>
                 <Link href={item.href} className="nav-link">
                   {item.label}
                 </Link>
@@ -184,7 +244,7 @@ export default function Header() {
 
         {/* MOBILE MENU */}
         {mobileMenuOpen && (
-          <nav className="mobile-menu mt-3 max-h-[calc(100vh-140px)] w-full overflow-y-auto rounded-md border border-white/10 bg-[#1b1458] p-3 text-sm font-medium text-white shadow-[0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl lg:hidden">
+          <nav className="mobile-menu mt-3 max-h-[calc(100dvh-140px)] w-full overflow-y-auto rounded-md border border-white/10 bg-[#161618] p-3 text-sm font-medium text-white shadow-[0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl lg:hidden">
             <button
               onClick={() => handleMobileNav("/")}
               className="block w-full rounded px-2 py-2 text-left hover:bg-white/10"
@@ -357,7 +417,7 @@ export default function Header() {
           </nav>
         )}
       </div>
-      <div aria-hidden="true" className="brand-stripe h-1" />
+      <div aria-hidden="true" className="brand-stripe h-0.5" />
     </header>
   );
 }

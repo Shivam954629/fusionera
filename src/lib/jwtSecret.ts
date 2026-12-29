@@ -9,7 +9,7 @@ function resolveSecret(): string {
   if (fromEnv && fromEnv.length >= 16) return fromEnv;
   if (process.env.NODE_ENV === "production") {
     console.error(
-      "[security] JWT_SECRET is missing or shorter than 16 chars — using a random ephemeral secret. Set JWT_SECRET in your environment variables.",
+      "[security] JWT_SECRET is missing or shorter than 16 chars, using a random ephemeral secret. Set JWT_SECRET in your environment variables.",
     );
     return crypto.randomBytes(48).toString("hex");
   }

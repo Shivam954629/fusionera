@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
     // Notify admin via email
     sendEmail({
       to: "pawan.singh@fusiontheera.com, jasvinder.chaudhary@fusiontheera.com, sales.info@fusiontheera.com",
-      subject: `🏢 New Exhibitor Registration — ${companyName}`,
+      subject: `🏢 New Exhibitor Registration: ${companyName}`,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
           ${emailHeader("🏢 New Exhibitor Registration")}
@@ -89,9 +89,9 @@ export async function POST(req: NextRequest) {
               <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">Contact</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${contactName}</td></tr>
               <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">Email</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${contactPerson.email}</td></tr>
               <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">Phone</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${phone}</td></tr>
-              <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">City</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${contactPerson.city || "—"}</td></tr>
-              <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">Type</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${exhibitorType} · ${boothType || "—"}</td></tr>
-              <tr><td style="color:#6b7280;font-size:13px;">Categories</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${productCategoryStr || "—"}</td></tr>
+              <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">City</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${contactPerson.city || "-"}</td></tr>
+              <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">Type</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${exhibitorType} · ${boothType || "-"}</td></tr>
+              <tr><td style="color:#6b7280;font-size:13px;">Categories</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${productCategoryStr || "-"}</td></tr>
             </table>
           </div>
           ${emailFooter()}

@@ -149,13 +149,13 @@ export async function POST(req: NextRequest) {
       const badgeUrl = badgeBuffer ? await uploadBadgeToCloudinary(badgeBuffer, regNo) : null;
       sendEmail({
         to: visitor.email,
-        subject: "✅ Registration Confirmed — Fusion The Era 2027",
+        subject: "✅ Registration Confirmed: Fusion The Era 2027",
         html: `
           <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
             ${emailHeader("🎉 Registration Confirmed!", "Thank you for registering for Fusion The Era 2027")}
             <div style="background:#fff;padding:28px 32px;">
               <p style="color:#1a1560;font-size:16px;font-weight:bold;">Dear ${visitor.first_name || "Visitor"},</p>
-              <p style="color:#6b7280;font-size:14px;">Your registration is complete. Your visitor badge is below — show the QR code at the entry gate.</p>
+              <p style="color:#6b7280;font-size:14px;">Your registration is complete. Your visitor badge is below. Show the QR code at the entry gate.</p>
               ${badgeUrl ? `<div style="text-align:center;margin:20px 0;"><img src="${badgeUrl}" width="320" alt="Your Visitor Badge" style="max-width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.1);"/></div>` : `<div style="text-align:center;margin:20px 0;"><img src="${qrCodeDataUrl}" width="200" height="200" alt="QR Code" style="border:4px solid #e5e7eb;border-radius:8px;"/></div>`}
               <table cellpadding="10" cellspacing="0" width="100%" style="border-collapse:collapse;margin:16px 0;background:#f8f9ff;border-radius:10px;">
                 <tr><td style="color:#6b7280;font-size:13px;width:40%;padding-left:16px;">🔑 Login Password</td><td style="color:#1a1560;font-weight:700;font-size:14px;">${password}</td></tr>
@@ -170,7 +170,7 @@ export async function POST(req: NextRequest) {
     // Notify visitor service team
     sendEmail({
       to: "pawan.singh@fusiontheera.com, jasvinder.chaudhary@fusiontheera.com, sales.info@fusiontheera.com",
-      subject: `🔔 New Visitor Registered — ${visitor.first_name || ""} ${visitor.last_name || ""}`.trim(),
+      subject: `🔔 New Visitor Registered: ${visitor.first_name || ""} ${visitor.last_name || ""}`.trim(),
       html: `
         <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
           ${emailHeader("🔔 New Visitor Registered")}
@@ -178,9 +178,9 @@ export async function POST(req: NextRequest) {
             <table cellpadding="10" cellspacing="0" width="100%" style="border-collapse:collapse;">
               <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;width:40%;">🔢 Reg No</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${regNo}</td></tr>
               <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">👤 Name</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${visitor.first_name || ""} ${visitor.last_name || ""}</td></tr>
-              <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">🏢 Company</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${visitor.company || "—"}</td></tr>
+              <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">🏢 Company</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${visitor.company || "-"}</td></tr>
               <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">📞 Phone</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${visitor.phone_number}</td></tr>
-              <tr><td style="color:#6b7280;font-size:13px;">📧 Email</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${visitor.email || "—"}</td></tr>
+              <tr><td style="color:#6b7280;font-size:13px;">📧 Email</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${visitor.email || "-"}</td></tr>
             </table>
           </div>
           ${emailFooter()}

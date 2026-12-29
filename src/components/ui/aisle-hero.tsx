@@ -93,8 +93,8 @@ function useCountdown() {
 }
 
 // one size for every heading and one for every line under it
-const big = `${serif.className} text-5xl leading-[1.02] sm:text-7xl lg:text-8xl`;
-const note = `${serif.className} mt-6 text-2xl leading-snug sm:text-3xl lg:text-4xl`;
+const big = `${serif.className} text-5xl leading-[1.02] sm:text-7xl lg:text-8xl [@media(max-height:500px)]:!text-4xl`;
+const note = `${serif.className} mt-6 text-2xl leading-snug sm:text-3xl lg:text-4xl [@media(max-height:500px)]:!mt-2 [@media(max-height:500px)]:!text-xl`;
 
 function useFacts() {
   const countdown = useCountdown();
@@ -129,19 +129,19 @@ function useFacts() {
     </>,
     <>
       <h2 className={`${big} italic`}>Show starts in</h2>
-      <div className="mt-8 flex gap-6 sm:gap-14">
+      <div className="mt-8 flex gap-4 min-[380px]:gap-6 sm:gap-14 [@media(max-height:500px)]:mt-3">
         {Object.entries(countdown).map(([unit, value], i) => (
           <div key={unit} className="border-t-[3px] pt-3" style={{ borderColor: COLORS[i] }}>
-            <p className={`${serif.className} text-5xl tabular-nums sm:text-8xl`}>{String(value).padStart(2, "0")}</p>
+            <p className={`${serif.className} text-4xl tabular-nums min-[380px]:text-5xl sm:text-8xl [@media(max-height:500px)]:!text-4xl`}>{String(value).padStart(2, "0")}</p>
             <p className="text-sm text-[#fdf6ea]/85">{unit}</p>
           </div>
         ))}
       </div>
-      <div className="mt-10 flex flex-wrap justify-center gap-4" style={{ textShadow: "none" }}>
-        <a href="/visitor-registration" className="rounded-full bg-[#dc2b23] px-9 py-4 text-base font-semibold text-white transition-colors hover:bg-[#c3211a]">
+      <div className="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4 [@media(max-height:500px)]:mt-4" style={{ textShadow: "none" }}>
+        <a href="/visitor-registration" className="rounded-full bg-[#dc2b23] px-7 py-3.5 text-base sm:px-9 sm:py-4 [@media(max-height:500px)]:!py-2.5 font-semibold text-white transition-colors hover:bg-[#c3211a]">
           Visitor Registration
         </a>
-        <a href="/exhibitors-registration" className="rounded-full border border-[#fdf6ea] px-9 py-4 text-base font-semibold transition-colors hover:bg-[#fdf6ea] hover:text-[#110c42]">
+        <a href="/exhibitors-registration" className="rounded-full border border-[#fdf6ea] px-7 py-3.5 text-base sm:px-9 sm:py-4 [@media(max-height:500px)]:!py-2.5 font-semibold transition-colors hover:bg-[#fdf6ea] hover:text-[#110c42]">
           Exhibitor Registration
         </a>
       </div>
@@ -184,7 +184,9 @@ export function AisleHero() {
 
   return (
     <section id="featured" ref={segment} className="relative bg-[#110c42]" style={{ height: `${BEATS * 90 + 100}svh` }}>
-      <div className="sticky top-0 isolate w-full overflow-hidden" style={{ height: "100svh" }}>
+      {/* as tall as the screen gets once a phone's address bar hides, so no gap
+          opens under the photo; the words are kept to what is visible */}
+      <div className="sticky top-0 isolate h-[100lvh] w-full overflow-hidden">
         <div aria-hidden className="absolute inset-0 isolate">
           {SCENES.map((src, i) => (
             <Scene key={src} src={src} index={i} progress={progress} />
@@ -198,11 +200,13 @@ export function AisleHero() {
           style={{ background: "linear-gradient(90deg, rgba(16,9,6,0.78) 0%, rgba(16,9,6,0.5) 45%, rgba(16,9,6,0.14) 100%)" }}
         />
 
-        {facts.map((f, i) => (
-          <Fact key={i} progress={progress} index={i} lift={i === 0 ? header : 0}>
-            {f}
-          </Fact>
-        ))}
+        <div className="absolute inset-x-0 top-0 z-10 h-[100dvh]">
+          {facts.map((f, i) => (
+            <Fact key={i} progress={progress} index={i} lift={i === 0 ? header : 0}>
+              {f}
+            </Fact>
+          ))}
+        </div>
       </div>
     </section>
   );

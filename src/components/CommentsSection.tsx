@@ -13,7 +13,7 @@ const exhibitorComments = [
   {
     name: "Sunita Kapoor",
     designation: "CEO, GoldLine Kitchenware Pvt. Ltd., Mumbai",
-    text: "We are going to exhibit in Fusion The Era show with our complete HORECA and institutional-grade product line. We are confident the buyer quality here — hotel procurement managers, hypermarket chains, and distributors — will lead to real and lasting business.",
+    text: "We are going to exhibit in Fusion The Era show with our complete HORECA and institutional-grade product line. We are confident the buyer quality here (hotel procurement managers, hypermarket chains, and distributors) will lead to real and lasting business.",
   },
   {
     name: "Vikram Singhania",
@@ -33,7 +33,36 @@ const exhibitorComments = [
 ];
 
 const AUTO_INTERVAL = 4000;
-const AVATAR = ["#dc2b23", "#9a29bc", "#110c42", "#c01850", "#671682"];
+const ACCENT = ["#ed342c", "#f7b103", "#01c4e5", "#fc2467", "#8d4efd"];
+// darker shades of the same, readable as text on white
+const INK = ["#c3211a", "#8a6200", "#00758a", "#c01850", "#671682"];
+const HIGHLIGHTS = [
+  "connect directly with serious trade buyers",
+  "HORECA and institutional-grade product line",
+  "expanding our dealer base",
+  "both domestic and international buyers",
+  "launch our new home décor and gifting collection",
+];
+
+// "Role, Company, City" gives a company headline; anything else is shown as written
+function byline(designation: string) {
+  const parts = designation.split(", ");
+  if (parts.length < 3) return { company: "", role: designation };
+  return { company: parts.slice(1, -1).join(", "), role: `${parts[0]}, ${parts[parts.length - 1]}` };
+}
+
+function Quote({ text, color }: { text: string; color: string }) {
+  const phrase = HIGHLIGHTS.find((p) => text.includes(p));
+  if (!phrase) return <>{text}</>;
+  const [before, after] = text.split(phrase);
+  return (
+    <>
+      {before}
+      <span style={{ color }}>{phrase}</span>
+      {after}
+    </>
+  );
+}
 
 type Comment = { name: string; designation: string; text: string; is_published?: boolean; photo_url?: string };
 
@@ -64,55 +93,56 @@ export default function CommentsSection() {
 
   // three at a time, side by side
   const shown = Array.from({ length: Math.min(3, count) }, (_, i) => (start + i) % count);
-  const arrow = "flex h-12 w-12 items-center justify-center rounded-full bg-[#110c42] text-xl text-white transition-colors hover:bg-white hover:text-[#110c42]";
+  const arrow = "flex h-12 w-12 items-center justify-center rounded-full border border-[#161618]/25 text-xl transition-colors hover:bg-[#161618] hover:text-white";
 
   return (
-    <section className="w-full overflow-hidden bg-[#f7b103] py-14 text-[#110c42] md:py-20">
+    <section className="w-full overflow-hidden bg-[#f6f1e9] py-14 text-[#161618] md:py-20">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        <h3 className={`${display.className} text-center text-4xl lg:text-5xl`}>Exhibitors&apos; Comments</h3>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h3 className={`${display.className} text-4xl lg:text-5xl`}>Exhibitors&apos; Comments</h3>
+          <div className="flex items-center gap-3">
+            <Link href="/exhibitorcomments" className="mr-3 text-sm font-semibold underline underline-offset-8">
+              Read all
+            </Link>
+            <button onClick={() => move(-1)} aria-label="Previous comment" className={arrow}>‹</button>
+            <button onClick={() => move(1)} aria-label="Next comment" className={arrow}>›</button>
+          </div>
+        </div>
 
         <div
-          className="mt-10 grid gap-6 md:grid-cols-3"
+          className="mt-12 grid gap-6 md:grid-cols-3"
           onPointerEnter={() => setPaused(true)}
           onPointerLeave={() => setPaused(false)}
         >
-            {shown.map((n, place) => {
-              const c = comments[n];
-              return (
-                <motion.figure
-                  key={c.name + n}
-                  initial={{ x: 60 }}
-                  animate={{ x: 0 }}
-                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                  className={`flex h-[460px] flex-col justify-between overflow-hidden rounded-2xl bg-white p-8 md:h-[540px] lg:h-[380px] ${place > 0 ? "hidden md:flex" : ""}`}
-                >
-                  <blockquote className="line-clamp-[8] text-base leading-8 md:line-clamp-[11] lg:line-clamp-[7]">&ldquo;{c.text}&rdquo;</blockquote>
-                  <figcaption className="mt-8 flex items-center gap-4">
-                    {c.photo_url ? (
-                      <img src={c.photo_url} alt={c.name} className="h-14 w-14 shrink-0 rounded-full object-cover" />
-                    ) : (
-                      <span aria-hidden="true" className={`${display.className} flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-2xl text-white`} style={{ background: AVATAR[n % AVATAR.length] }}>
-                        {c.name.charAt(0)}
-                      </span>
-                    )}
-                    <span>
-                      <span className="block font-semibold">{c.name}</span>
-                      <span className="block text-sm text-[#55517a]">{c.designation}</span>
-                    </span>
-                  </figcaption>
-                </motion.figure>
-              );
-            })}
+          {shown.map((n, place) => {
+            const c = comments[n];
+            const { company, role } = byline(c.designation);
+            return (
+              <motion.figure
+                key={c.name + n}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: place * 0.08 }}
+                className={`flex min-h-[380px] flex-col rounded-3xl border-t-4 bg-white p-8 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.35)] ${place > 0 ? "hidden md:flex" : ""}`}
+                style={{ borderColor: ACCENT[n % ACCENT.length] }}
+              >
+                {company && <p className={`${display.className} mb-5 text-2xl`}>{company}</p>}
+                <div className="flex-1">
+                  <blockquote className="line-clamp-5 leading-7 text-zinc-600">
+                    &ldquo;<Quote text={c.text} color={INK[n % INK.length]} />&rdquo;
+                  </blockquote>
+                </div>
+                <figcaption className="mt-8 flex items-center gap-4 border-t border-black/10 pt-5">
+                  {c.photo_url && <img src={c.photo_url} alt={c.name} className="h-12 w-12 shrink-0 rounded-full object-cover" />}
+                  <span className="text-sm text-zinc-500">
+                    <span className="block text-base font-semibold text-[#161618]">{c.name}</span>
+                    {role}
+                  </span>
+                </figcaption>
+              </motion.figure>
+            );
+          })}
         </div>
-
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <button onClick={() => move(-1)} aria-label="Previous comment" className={arrow}>‹</button>
-          <Link href="/exhibitorcomments" className="rounded-xl border-2 border-[#110c42] px-7 py-3 text-sm font-semibold transition-colors hover:bg-[#110c42] hover:text-white">
-            Read More
-          </Link>
-          <button onClick={() => move(1)} aria-label="Next comment" className={arrow}>›</button>
-        </div>
-        <p className="mt-6 text-center text-sm font-semibold">Visitor&apos;s Comments: coming soon</p>
       </div>
     </section>
   );

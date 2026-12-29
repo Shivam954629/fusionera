@@ -212,9 +212,9 @@ export default function ScannerPage() {
                       </div>
                     )}
                     <div>
-                      <p className="font-bold text-gray-900 text-base leading-tight">{visitor.name || "—"}</p>
+                      <p className="font-bold text-gray-900 text-base leading-tight">{visitor.name || "-"}</p>
                       {visitor.designation && <p className="text-gray-500 text-xs">{visitor.designation}</p>}
-                      <p className="text-gray-500 text-sm">{visitor.company || "—"}</p>
+                      <p className="text-gray-500 text-sm">{visitor.company || "-"}</p>
                     </div>
                   </div>
 

@@ -7,15 +7,15 @@ const cards = [
   },
   {
     title: "Indian & Global Brands",
-    text: "Connect with 600+ exhibitors — Indian manufacturers, importers, private labels and global brands.",
+    text: "Connect with 600+ exhibitors: Indian manufacturers, importers, private labels and global brands.",
   },
   {
     title: "Pragati Maidan, Delhi",
-    text: "Bharat Mandapam — International Exhibition & Convention Centre. World-class infrastructure.",
+    text: "Bharat Mandapam, International Exhibition & Convention Centre. World-class infrastructure.",
   },
   {
     title: "Targeted Trade Audience",
-    text: "50,000+ qualified trade visitors from 460 cities. Only B2B — no retail consumers.",
+    text: "50,000+ qualified trade visitors from 460 cities. Only B2B, no retail consumers.",
   },
   {
     title: "Full Stall Support",
@@ -23,7 +23,7 @@ const cards = [
   },
   {
     title: "360° Promotion",
-    text: "Massive digital + physical outreach — WhatsApp, SMS, Email, banners, hoardings, TV, radio.",
+    text: "Massive digital + physical outreach: WhatsApp, SMS, Email, banners, hoardings, TV, radio.",
   },
 ];
 

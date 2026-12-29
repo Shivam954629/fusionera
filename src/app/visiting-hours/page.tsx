@@ -98,7 +98,7 @@ export default function VisitingHoursPage() {
           </div>
 
           <div className="mt-8 w-fit">
-            <h3 className="text-xl font-bold text-white">Entry Guidelines</h3>
+            <h3 className="text-xl font-bold text-[#161618]">Entry Guidelines</h3>
           </div>
 
           <ul className="mt-4 list-disc space-y-2 pl-5 text-left text-sm leading-6 text-black sm:text-base sm:leading-7">

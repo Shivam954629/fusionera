@@ -115,8 +115,8 @@ export default function Footer() {
   const link = "text-white/65 transition-colors hover:text-white";
 
   return (
-    <footer className="w-full overflow-hidden bg-[#0b0730] text-white">
-      <div className="flex flex-col bg-[#110c42] lg:min-h-[100svh]">
+    <footer className="w-full overflow-hidden bg-[#0a0a0b] text-white">
+      <div className="flex flex-col bg-[#161618] lg:min-h-[100svh]">
       <div aria-hidden="true" className="brand-stripe h-1" />
 
       <div className="pt-3">
@@ -129,7 +129,7 @@ export default function Footer() {
           <p className="text-sm text-white/75">Bharat Mandapam, Pragati Maidan, New Delhi</p>
           <div className="flex flex-wrap justify-center gap-3 text-sm font-semibold">
             <Link href="/visitor-registration" className="rounded-xl bg-[#dc2b23] px-6 py-2.5 transition-colors hover:bg-[#c3211a]">Visitor Registration</Link>
-            <Link href="/exhibitors-registration" className="rounded-xl border border-white/60 px-6 py-2.5 transition-colors hover:bg-white hover:text-[#110c42]">Exhibitor Registration</Link>
+            <Link href="/exhibitors-registration" className="rounded-xl border border-white/60 px-6 py-2.5 transition-colors hover:bg-white hover:text-[#161618]">Exhibitor Registration</Link>
           </div>
         </div>
 
@@ -157,7 +157,7 @@ export default function Footer() {
 
           {/* who to call */}
           <div className="text-[13px] leading-5">
-            <img src={siteSettings.logo_url || "/images/logo.jpeg"} alt="Fusion The Era" className="h-12 w-auto object-contain" />
+            <img src={!siteSettings.logo_url || siteSettings.logo_url === "/images/logo.jpeg" ? "/images/logo-transparent.png" : siteSettings.logo_url} alt="Fusion The Era" className="h-12 w-auto object-contain" />
             <div className="mt-3 space-y-1.5">
               {people.map((p) => (
                 <p key={p.city} className="text-white/65">
@@ -196,7 +196,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/10" style={{ background: "#0b0730" }}>
+      <div className="border-t border-white/10" style={{ background: "#0a0a0b" }}>
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-2 lg:pr-44 text-xs text-white/55">
           <p>© 2027 Fusion The Era. All rights reserved. Organised by V-Tech Innovation Services.</p>
           <div className="flex flex-wrap gap-4">

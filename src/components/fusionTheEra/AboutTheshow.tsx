@@ -4,7 +4,7 @@ import { usePageContent } from "@/lib/usePageContent";
 
 const FALLBACK_TITLE = "About the Show";
 const FALLBACK_PARAS = [
-  "Fusion The Era is more than just an exhibition — it is a business networking destination for the home and hospitality industry. The show brings together brands, manufacturers, retailers, distributors, and hospitality professionals under one roof to discover trends, exchange ideas, and create new business opportunities.",
+  "Fusion The Era is more than just an exhibition. It is a business networking destination for the home and hospitality industry. The show brings together brands, manufacturers, retailers, distributors, and hospitality professionals under one roof to discover trends, exchange ideas, and create new business opportunities.",
   "The exhibition is exclusively focused on B2B interactions and professional trade engagement, ensuring that every visitor and exhibitor gains meaningful business value from their participation.",
 ];
 

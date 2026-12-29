@@ -5,7 +5,7 @@ const steps = [
   { no: "02", title: "Exhibitor Registration", desc: "Complete your online exhibitor registration with your company details, product categories, and key contact information." },
   { no: "03", title: "Stall Allotment", desc: "Stall allotment is done on a first-come, first-served basis after payment confirmation. You will receive your stall number and hall map." },
   { no: "04", title: "Stall Setup", desc: "Setup begins one day before the show opens. Bare stalls and shell scheme stalls are both available. Bring your branding, products, and display materials." },
-  { no: "05", title: "Show Days", desc: "The show runs for 4 days (June 19 - 21, 2027). Exhibitors get free passes for their team. Entry is strictly B2B — no retail visitors." },
+  { no: "05", title: "Show Days", desc: "The show runs for 4 days (June 19 - 21, 2027). Exhibitors get free passes for their team. Entry is strictly B2B, with no retail visitors." },
   { no: "06", title: "Post-Show", desc: "Dismantling begins on the last day after closing time. Our team will share visitor enquiry data and post-show analytics within 7 working days." },
 ];
 
@@ -14,7 +14,7 @@ const faqs = [
   { q: "What is included in the shell scheme stall?", a: "Shell scheme includes: panel walls, fascia board with your company name, carpet flooring, 1 table, 2 chairs, and basic lighting." },
   { q: "Can I bring my own stall design?", a: "Yes. Bare space exhibitors can bring their own custom fabricated stall. All designs must comply with venue safety guidelines." },
   { q: "How many exhibitor passes do I get?", a: "You receive exhibitor passes based on your stall size. Additional passes can be requested from our team." },
-  { q: "Who can visit the show?", a: "Fusion The Era is strictly a B2B event. Only trade visitors — dealers, distributors, retailers, buyers, and industry professionals — are allowed." },
+  { q: "Who can visit the show?", a: "Fusion The Era is strictly a B2B event. Only trade visitors (dealers, distributors, retailers, buyers, and industry professionals) are allowed." },
   { q: "When does the setup begin?", a: "Setup begins the day before the show opens. You will receive the exact setup schedule after stall allotment." },
 ];
 
@@ -32,7 +32,7 @@ export default function ExhibitorManualPage() {
               <h2 className="text-2xl font-bold md:text-3xl text-[#110c42]">Exhibitor Manual</h2>
             </div>
             <p className="mt-4 text-md leading-7 text-black">
-              Everything you need to know to exhibit at Fusion The Era — from booking to post-show.
+              Everything you need to know to exhibit at Fusion The Era, from booking to post-show.
             </p>
 
             <div className="mt-8 w-fit">

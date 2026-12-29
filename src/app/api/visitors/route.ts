@@ -38,7 +38,7 @@ async function sendVisitorEmail(
 ) {
   await sendEmail({
     to,
-    subject: "✅ Registration Confirmed — Fusion The Era 2027",
+    subject: "✅ Registration Confirmed: Fusion The Era 2027",
     html: `
       <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
         ${emailHeader("Fusion The Era 2027", "Perfect Business Platform")}
@@ -84,7 +84,7 @@ async function sendAdminEmail(
 ) {
   await sendEmail({
     to: "pawan.singh@fusiontheera.com, jasvinder.chaudhary@fusiontheera.com, sales.info@fusiontheera.com",
-    subject: `🔔 New Visitor — ${fullName}`,
+    subject: `🔔 New Visitor: ${fullName}`,
     html: `
       <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
         ${emailHeader("🔔 New Visitor Registered")}
@@ -93,7 +93,7 @@ async function sendAdminEmail(
             <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;width:40%;">🔢 Reg No</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${regNo}</td></tr>
             <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">👤 Name</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${fullName}</td></tr>
             <tr style="border-bottom:1px solid #f0f0f0;"><td style="color:#6b7280;font-size:13px;">📞 Phone</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${phoneNumber}</td></tr>
-            <tr><td style="color:#6b7280;font-size:13px;">📧 Email</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${email || "—"}</td></tr>
+            <tr><td style="color:#6b7280;font-size:13px;">📧 Email</td><td style="color:#1a1560;font-weight:600;font-size:13px;">${email || "-"}</td></tr>
           </table>
         </div>
         ${emailFooter()}
