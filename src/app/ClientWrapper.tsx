@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import BackToTop from "@/components/BackToTop";
 import TrackingPixels from "@/components/TrackingPixels";
 import { PageShell } from "@/components/ui/page-shell";
 import Preloader from "@/components/ui/preloader";
@@ -108,6 +109,7 @@ export default function ClientWrapper({
         </div>
       )}
       {!isAdmin && <WhatsAppFloat />}
+      {!isAdmin && <BackToTop />}
     </div>
   );
 }

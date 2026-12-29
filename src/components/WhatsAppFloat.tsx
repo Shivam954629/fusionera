@@ -27,7 +27,6 @@ export default function WhatsAppFloat() {
           d="M16.03 5.33a10.62 10.62 0 0 0-9.08 16.13L5.5 26.67l5.35-1.4a10.63 10.63 0 1 0 5.18-19.94Zm0 19.35a8.73 8.73 0 0 1-4.45-1.22l-.32-.19-3.18.83.85-3.11-.21-.32a8.74 8.74 0 1 1 7.31 4.01Z"
         />
       </svg>
-      <span className="whatsapp-float__label">WhatsApp</span>
     </a>
   );
 }

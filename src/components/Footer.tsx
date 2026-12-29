@@ -117,14 +117,14 @@ export default function Footer() {
   return (
     <footer className="w-full overflow-hidden bg-[#0a0a0b] text-white">
       <div className="flex flex-col bg-[#161618] lg:min-h-[100svh]">
-      <div aria-hidden="true" className="brand-stripe h-1" />
+      <div aria-hidden="true" className="brand-stripe h-1 max-sm:hidden" />
 
-      <div className="pt-3">
+      <div className="pt-3 max-sm:hidden">
         <Ring />
       </div>
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-evenly gap-8 px-4 py-6 sm:px-6 lg:gap-3 lg:px-10 lg:py-3">
-        <div className="flex flex-col items-center gap-3 text-center">
+        <div className="flex flex-col items-center gap-3 text-center max-sm:hidden">
           <p className={`${display.className} text-4xl leading-none lg:text-5xl`}>19–21 June 2027</p>
           <p className="text-sm text-white/75">Bharat Mandapam, Pragati Maidan, New Delhi</p>
           <div className="flex flex-wrap justify-center gap-3 text-sm font-semibold">
@@ -133,7 +133,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-8 border-t border-white/15 pt-5 lg:grid-cols-[3fr_1.1fr] lg:gap-10">
+        <div className="grid gap-8 border-t border-white/15 pt-5 max-sm:border-t-0 max-sm:pt-0 lg:grid-cols-[3fr_1.1fr] lg:gap-10">
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
             {COLUMNS.map((col) => (
               <div key={col.title}>
