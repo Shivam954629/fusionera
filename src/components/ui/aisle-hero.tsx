@@ -101,7 +101,7 @@ function useFacts() {
   return [
     <>
       <h1 className={big}>
-        India&rsquo;s B2B trade show for <em className="text-[#ffb793]">houseware and home products</em>
+        Houseware, Home Appliances <em className="text-[#ffb793]">&amp; Home Decor Show</em>
       </h1>
     </>,
     <>

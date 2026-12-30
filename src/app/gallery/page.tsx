@@ -1,5 +1,6 @@
 ﻿"use client";
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 interface GalleryImage {
   id: number | string;
@@ -15,18 +16,16 @@ const catalogueImages: GalleryImage[] = [
   { id: "c3",  title: "Houseware",          url: "/images/catalogue/houseware-3.jpg",      category: "Houseware",         is_published: true },
   { id: "c4",  title: "HORECA Ware",        url: "/images/catalogue/horeca-1.jpg",         category: "HORECA Ware",       is_published: true },
   { id: "c5",  title: "HORECA Ware",        url: "/images/catalogue/horeca-2.jpg",         category: "HORECA Ware",       is_published: true },
-  { id: "c6",  title: "HORECA Ware",        url: "/images/catalogue/horeca-3.jpg",         category: "HORECA Ware",       is_published: true },
+  { id: "c6",  title: "Furniture",        url: "/images/catalogue/horeca-3.jpg",         category: "Furniture",       is_published: true },
   { id: "c8",  title: "Stainless Steel",    url: "/images/catalogue/stainless-steel-1.jpg",category: "Stainless Steel",   is_published: true },
-  { id: "c9",  title: "Stainless Steel",    url: "/images/catalogue/stainless-steel-2.jpg",category: "Stainless Steel",   is_published: true },
-  { id: "c10", title: "Home Appliances",    url: "/images/catalogue/home-appliances-1.jpg",category: "Home Appliances",   is_published: true },
+  { id: "c10", title: "Home Appliances",    url: "/images/catalogue/kitchen-appliances.jpg",category: "Home Appliances",   is_published: true },
   { id: "c11", title: "Cookware",           url: "/images/catalogue/cookware.jpg",         category: "Cookware",          is_published: true },
-  { id: "c12", title: "Tableware",          url: "/images/catalogue/tableware1.jpg",        category: "Tableware",         is_published: true },
   { id: "c13", title: "Tableware",          url: "/images/catalogue/tableware2.jpg",       category: "Tableware",         is_published: true },
   { id: "c14", title: "Tableware",          url: "/images/catalogue/tableware3.jpg",       category: "Tableware",         is_published: true },
   { id: "c15", title: "Tableware",          url: "/images/catalogue/tableware4.jpg",       category: "Tableware",         is_published: true },
   { id: "c16", title: "Ceramic Plates",     url: "/images/catalogue/ceramic-plates.jpg",  category: "Tableware",         is_published: true },
   { id: "c17", title: "Plastic Ware",       url: "/images/catalogue/plastic-ware.jpg",    category: "Plastic Ware",      is_published: true },
-  { id: "c18", title: "Plastic Ware",       url: "/images/catalogue/plastic-ware-2.jpg",  category: "Plastic Ware",      is_published: true },
+  { id: "c18", title: "Home Essentials",       url: "/images/catalogue/plastic-ware-2.jpg",  category: "Home Essentials",      is_published: true },
   { id: "c19", title: "Brass & Silver",     url: "/images/catalogue/brass-silver-1.jpg",  category: "Brass & Silver",    is_published: true },
   { id: "c20", title: "Brass & Silver",     url: "/images/catalogue/brass-silver-2.jpg",  category: "Brass & Silver",    is_published: true },
   { id: "c21", title: "Brass & Silver",     url: "/images/catalogue/brass-silver-3.jpg",  category: "Brass & Silver",    is_published: true },
@@ -34,12 +33,30 @@ const catalogueImages: GalleryImage[] = [
   { id: "c23", title: "Brass & Silver",     url: "/images/catalogue/brass-silver-5.jpg",  category: "Brass & Silver",    is_published: true },
    { id: "c24", title: "Brass & Silver",     url: "/images/catalogue/brass-silver-6.jpg",  category: "Brass & Silver",    is_published: true },
   { id: "c25", title: "Glassware",          url: "/images/catalogue/glassware-1.jpg",     category: "Glassware",         is_published: true },
-  { id: "c26", title: "Glassware",          url: "/images/catalogue/glassware-2.jpg",     category: "Glassware",         is_published: true },
   { id: "c27", title: "Baking & Aluminium", url: "/images/catalogue/baking-1.jpg",        category: "Baking & Aluminium",is_published: true },
   { id: "c28", title: "Baking & Aluminium", url: "/images/catalogue/baking-2.jpg",        category: "Baking & Aluminium",is_published: true },
   { id: "c29", title: "Cooking Range",      url: "/images/catalogue/cooking-range-1.jpg", category: "Cooking Range",     is_published: true },
   { id: "c30", title: "RO Water",           url: "/images/catalogue/ro-water-1.jpg",      category: "RO Water",          is_published: true },
   { id: "c31", title: "Vases",              url: "/images/catalogue/vases.jpg",           category: "Home Décor",        is_published: true },
+  { id: "c32", title: "Stainless Steel", url: "/images/catalogue/stainless-steel.jpg", category: "Stainless Steel", is_published: true },
+  { id: "c33", title: "Home Décor", url: "/images/catalogue/home-decor-1.jpg", category: "Home Décor", is_published: true },
+  { id: "c34", title: "Houseware", url: "/images/catalogue/kitchen-showcase.jpg", category: "Houseware", is_published: true },
+  { id: "c35", title: "Tableware", url: "/images/catalogue/tea-set.jpg", category: "Tableware", is_published: true },
+  { id: "c36", title: "Tableware", url: "/images/catalogue/cutlery-set.jpg", category: "Tableware", is_published: true },
+  { id: "c37", title: "Home Essentials", url: "/images/catalogue/cloth-drying-stand.jpg", category: "Home Essentials", is_published: true },
+  { id: "c38", title: "Drinking Bottles", url: "/images/catalogue/drinking-bottles.jpg", category: "Drinking Bottles", is_published: true },
+  { id: "c39", title: "Tiffin Boxes", url: "/images/catalogue/tiffin-boxes.jpg", category: "Tiffin Boxes", is_published: true },
+  { id: "c40", title: "General Kitchen Items", url: "/images/catalogue/kitchen-tools.jpg", category: "General Kitchen Items", is_published: true },
+  { id: "c41", title: "Pet Products", url: "/images/catalogue/pet-products.jpg", category: "Pet Products", is_published: true },
+  { id: "c42", title: "Home Appliances", url: "/images/catalogue/mixer-grinder.jpg", category: "Home Appliances", is_published: true },
+  { id: "c43", title: "Home Appliances", url: "/images/catalogue/large-appliances.jpg", category: "Home Appliances", is_published: true },
+  { id: "c44", title: "Home Appliances", url: "/images/catalogue/home-electronics.jpg", category: "Home Appliances", is_published: true },
+  { id: "c45", title: "Coolers", url: "/images/catalogue/air-coolers.jpg", category: "Coolers", is_published: true },
+  { id: "c46", title: "Home Décor", url: "/images/catalogue/deer-decor.jpg", category: "Home Décor", is_published: true },
+  { id: "c47", title: "Home Décor", url: "/images/catalogue/wallpaper.jpg", category: "Home Décor", is_published: true },
+  { id: "c48", title: "Home Décor", url: "/images/catalogue/artificial-grass.jpg", category: "Home Décor", is_published: true },
+  { id: "c49", title: "Home Décor", url: "/images/catalogue/artificial-flowers.jpg", category: "Home Décor", is_published: true },
+  { id: "c50", title: "Home Décor", url: "/images/catalogue/blind-curtains.jpg", category: "Home Décor", is_published: true },
 ];
 
 export default function GalleryPage() {
@@ -77,6 +94,14 @@ export default function GalleryPage() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [lightboxImages.length]);
+
+  // keep the page still behind the open photo
+  const open = lightboxImages.length > 0;
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
 
   const groupByCategory = (imgs: GalleryImage[]) => {
     const map = new Map<string, GalleryImage[]>();
@@ -162,8 +187,8 @@ export default function GalleryPage() {
         </div>
       </div>
 
-      {/* Lightbox */}
-      {lightboxImages.length > 0 && (
+      {/* Lightbox: on <body>, so the section's scroll animation cannot trap it */}
+      {lightboxImages.length > 0 && createPortal(
         <div
           className="fixed inset-0 z-[110] flex items-center justify-center bg-black/90 p-4"
           onClick={() => setLightboxImages([])}
@@ -177,7 +202,7 @@ export default function GalleryPage() {
               </>
             )}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={lightboxImages[lightboxIndex]?.url} alt={lightboxImages[lightboxIndex]?.title} className="max-h-[80vh] w-full object-contain rounded-lg shadow-2xl" />
+            <img src={lightboxImages[lightboxIndex]?.url} alt={lightboxImages[lightboxIndex]?.title} className="max-h-[70vh] w-full object-contain rounded-lg shadow-2xl" />
             {lightboxImages[lightboxIndex]?.title && (
               <p className="mt-3 text-white/70 text-sm text-center">{lightboxImages[lightboxIndex].title}</p>
             )}
@@ -190,7 +215,8 @@ export default function GalleryPage() {
               ))}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </section>
   );

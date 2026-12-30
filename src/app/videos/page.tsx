@@ -3,14 +3,15 @@ import { useCallback, useEffect, useState } from "react";
 
 type Video = { id: number; title: string; url: string; is_published: boolean };
 
+// Always listed, even when the database has no videos or cannot be reached.
+const promo: Video = { id: 0, title: "Show Promo | Fusion The Era", url: "/videos/show-promo.mp4", is_published: true };
+
 export default function VideosPage() {
   const [videos, setVideos] = useState<Video[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [playingId, setPlayingId] = useState<number | null>(null);
 
   const loadVideos = useCallback(async (signal?: AbortSignal) => {
-    setError("");
     try {
       const response = await fetch("/api/admin/videos", { cache: "no-store", signal });
       const res = await response.json();
@@ -18,7 +19,7 @@ export default function VideosPage() {
       setVideos((res?.data ?? []).filter((v: Video) => v?.is_published));
     } catch (err: unknown) {
       if (err instanceof Error && err.name === "AbortError") return;
-      setError(err instanceof Error ? err.message : "Unable to load videos.");
+      console.warn("Videos could not be loaded:", err);
       setVideos([]);
     } finally {
       if (!signal?.aborted) setLoading(false);
@@ -40,6 +41,8 @@ export default function VideosPage() {
   const isLocalVideo = (url: string) =>
     url.startsWith("/videos/") || url.startsWith("/public/videos/");
 
+  const list = [promo, ...videos.filter((v) => v.url !== promo.url)];
+
   return (
     <section className="w-full py-8 md:py-12 reveal-on-scroll reveal-zoom bg-[#fffaf3]" data-reveal-delay="50">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
@@ -58,38 +61,18 @@ export default function VideosPage() {
               </div>
             )}
 
-            {!loading && error && (
-              <div className="py-20 text-center text-gray-600">
-                <p>{error}</p>
-                <button
-                  onClick={() => { setLoading(true); loadVideos(); }}
-                  className="mt-4 px-6 py-2.5 text-sm font-semibold text-white rounded"
-                  style={{ background: "#110c42" }}
-                >
-                  Try Again
-                </button>
-              </div>
-            )}
-
-            {!loading && !error && videos.length === 0 && (
-              <div className="py-20 text-center text-gray-600">
-                <p className="text-4xl mb-3">🎬</p>
-                <p>No videos available yet.</p>
-              </div>
-            )}
-
-            {!loading && !error && videos.length > 0 && (
+            {!loading && (
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {videos.map((v) => {
+                {list.map((v) => {
                   const ytId = getYouTubeId(v.url);
                   const isPlaying = playingId === v.id;
                   return (
-                    <div key={v.id} className="overflow-hidden rounded-xl bg-black shadow-sm" style={{ border: "1px solid rgba(17,12,66,0.15)" }}>
-                      <div className="relative aspect-video bg-black">
+                    <div key={v.id} className="self-start overflow-hidden rounded-xl bg-white shadow-sm" style={{ border: "1px solid rgba(17,12,66,0.15)" }}>
+                      <div className={`relative bg-black ${isPlaying && isLocalVideo(v.url) ? "" : "aspect-video"}`}>
                         {isPlaying && isLocalVideo(v.url) ? (
+                          // taller than the picture, so the controls sit below it
                           <video
-                            className="w-full h-full"
-                            style={{ objectFit: "contain" }}
+                            className="block aspect-[16/11] w-full object-contain object-top"
                             controls
                             autoPlay
                             playsInline
@@ -108,6 +91,10 @@ export default function VideosPage() {
                             {ytId && (
                               /* eslint-disable-next-line @next/next/no-img-element */
                               <img src={`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`} alt={v.title} className="w-full h-full object-cover" />
+                            )}
+                            {v.url === promo.url && (
+                              /* eslint-disable-next-line @next/next/no-img-element */
+                              <img src="/images/video-poster.jpg" alt={v.title} className="w-full h-full object-cover" />
                             )}
                             <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
                               <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-lg">

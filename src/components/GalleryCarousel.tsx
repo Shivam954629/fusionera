@@ -16,7 +16,7 @@ const fallbackImages: GalleryImage[] = [
   { id: "f1", title: "", url: "/images/catalogue/houseware-1.jpg",      category: "", is_published: true },
   { id: "f2", title: "", url: "/images/catalogue/horeca-1.jpg",          category: "", is_published: true },
   { id: "f3", title: "", url: "/images/catalogue/stainless-steel-1.jpg", category: "", is_published: true },
-  { id: "f4", title: "", url: "/images/catalogue/home-appliances-1.jpg", category: "", is_published: true },
+  { id: "f4", title: "", url: "/images/catalogue/large-appliances.jpg", category: "", is_published: true },
   { id: "f5", title: "", url: "/images/catalogue/glassware-1.jpg",       category: "", is_published: true },
   { id: "f6", title: "", url: "/images/catalogue/cookware.jpg",          category: "", is_published: true },
   { id: "f7", title: "", url: "/images/catalogue/home-decor-1.jpg",      category: "", is_published: true },

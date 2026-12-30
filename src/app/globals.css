@@ -175,6 +175,8 @@ img, video, canvas, svg {
   opacity: 1;
   /* none, so fixed overlays inside a revealed section are not trapped */
   transform: none;
+  /* will-change: transform would trap them too */
+  will-change: auto;
 }
 
 /* The six logo colours, in logo order */
