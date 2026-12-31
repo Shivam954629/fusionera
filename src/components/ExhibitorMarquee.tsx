@@ -34,6 +34,7 @@ const COLORS = ["#ed342c", "#f7b103", "#01c4e5", "#fc2467", "#9a29bc", "#8d4efd"
 const darkBgBrands = new Set(["Royal Chef", "Nagina", "Steel Edge", "Bronzerr", "Expo Earth", "Shri & Sam"]);
 
 const fallbackBrands: Brand[] = [
+  { id: "f29", name: "Dorin",       logo_url: "/images/brands/dorin.jpg",                    is_published: true },
   { id: "f28", name: "Macron",      logo_url: "/images/brands/macron.jpg",                   is_published: true },
   { id: "f26", name: "Metro AD",   logo_url: "/images/brands/metro-ad.jpg",                 is_published: true },
   { id: "f27", name: "Shri & Sam",  logo_url: "/images/brands/shri-and-sam.jpg",             is_published: true },
